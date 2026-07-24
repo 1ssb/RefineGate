@@ -99,7 +99,7 @@ psutil==7.2.1
 ptyprocess==0.7.0
 pure_eval==0.2.3
 pycparser==2.22
-Pygments==2.19.2
+Pygments==2.20.0
 pymeshlab==2022.2.post4
 pyparsing==3.2.3
 pyquaternion==0.9.9
