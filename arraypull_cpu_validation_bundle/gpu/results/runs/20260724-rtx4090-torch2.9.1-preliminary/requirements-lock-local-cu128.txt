@@ -103,7 +103,7 @@ Pygments==2.19.2
 pymeshlab==2022.2.post4
 pyparsing==3.2.3
 pyquaternion==0.9.9
-pytest==8.4.1
+pytest==9.0.3
 python-dateutil==2.9.0.post0
 pytz==2025.2
 PyYAML==6.0.3
