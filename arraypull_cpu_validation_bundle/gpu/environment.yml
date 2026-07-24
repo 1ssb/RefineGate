@@ -1,0 +1,15 @@
+name: arraypull-gpu
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - pytest
+  - pytorch>=2.10
+  - pytorch-cuda
+  - pip:
+      - psutil

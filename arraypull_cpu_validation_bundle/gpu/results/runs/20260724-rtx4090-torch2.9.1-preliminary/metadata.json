@@ -1,0 +1,13 @@
+{
+  "canonical_environment": false,
+  "cross_architecture": false,
+  "device_evidence": true,
+  "notes": [
+    "Frozen before the architectural-redesign cycle.",
+    "Contains copies of preliminary local RTX 4090 PyTorch 2.9.1+cu128 artifacts."
+  ],
+  "performance_established": false,
+  "real_workload_gate_passed": false,
+  "source_report": "gpu/GPU_REPORT.md",
+  "status": "preliminary_negative"
+}

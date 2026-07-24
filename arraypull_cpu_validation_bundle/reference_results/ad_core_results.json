@@ -1,0 +1,173 @@
+{
+  "generated_utc": "2026-07-24T09:41:51Z",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41"
+  },
+  "finite_difference": {
+    "checks": 14,
+    "maximum_absolute_error": 4.59e-09,
+    "errors": [
+      1.32e-09,
+      1.43e-10,
+      1.4e-09,
+      6.12e-10,
+      1.16e-10,
+      2.52e-10,
+      5.59e-10,
+      2.43e-10,
+      1.62e-09,
+      6.81e-10,
+      4.37e-10,
+      4.59e-09,
+      1.03e-09,
+      4.25e-10
+    ]
+  },
+  "robustness": {
+    "original": {
+      "passed": 3,
+      "total": 19
+    },
+    "current": {
+      "passed": 19,
+      "total": 19
+    }
+  },
+  "interoperability": {
+    "passed": 12,
+    "total": 12
+  },
+  "transforms": {
+    "passed": 11,
+    "total": 11
+  },
+  "optimization_bridge": {
+    "passed": 3,
+    "total": 3
+  },
+  "fused_eml": {
+    "array_elements": 4096,
+    "iterations_per_repeat": 1000,
+    "repeats": 9,
+    "timings": {
+      "eml": {
+        "samples_seconds": [
+          0.04765062000024045,
+          0.045422387999678904,
+          0.08632064799985528,
+          0.0541819069999292,
+          0.047006684000280075,
+          0.05017404400041414,
+          0.046222039999975095,
+          0.04389060000039535,
+          0.041416719000153535
+        ],
+        "median_seconds": 0.047006684000280075
+      },
+      "eml_decomposed": {
+        "samples_seconds": [
+          0.05755839199991897,
+          0.0639162170000418,
+          0.05708883600027548,
+          0.05642704399997456,
+          0.05692521199989642,
+          0.05843803699963246,
+          0.059137515000202256,
+          0.05956504899995707,
+          0.06296592700027759
+        ],
+        "median_seconds": 0.05843803699963246
+      }
+    },
+    "median_speedup": 1.2431856924705489,
+    "fused_graph": {
+      "nodes": 3,
+      "leaves": 2,
+      "interior_nodes": 1,
+      "active_edges": 2,
+      "ops": {
+        "eml": 1,
+        "leaf": 2
+      }
+    },
+    "decomposed_graph": {
+      "nodes": 5,
+      "leaves": 2,
+      "interior_nodes": 3,
+      "active_edges": 4,
+      "ops": {
+        "-": 1,
+        "exp": 1,
+        "leaf": 2,
+        "log": 1
+      }
+    },
+    "interior_node_reduction_fraction": 0.6666666666666667
+  },
+  "checkpoint": {
+    "depth": 100,
+    "array_elements": 1024,
+    "plain_graph": {
+      "nodes": 401,
+      "leaves": 1,
+      "interior_nodes": 400,
+      "active_edges": 600,
+      "ops": {
+        "*": 200,
+        "+": 100,
+        "leaf": 1,
+        "sin": 100
+      }
+    },
+    "checkpoint_graph": {
+      "nodes": 2,
+      "leaves": 1,
+      "interior_nodes": 1,
+      "active_edges": 1,
+      "ops": {
+        "checkpoint:block": 1,
+        "leaf": 1
+      }
+    },
+    "interior_node_reduction_fraction": 0.9975,
+    "maximum_gradient_difference": 0.0
+  },
+  "deep_graph": {
+    "depth": 20000,
+    "nodes": 20001,
+    "build_seconds": 0.1702564270003677,
+    "reverse_seconds": 0.04436607500019818,
+    "leaf_gradient": 1.0
+  },
+  "scipy_optimization": {
+    "available": true,
+    "scipy": "1.17.0",
+    "dimension": 20,
+    "repeats": 7,
+    "exact_ad": {
+      "success": true,
+      "objective": 1.361622583570022e-13,
+      "iterations": 128,
+      "function_evaluations": 158,
+      "gradient_evaluations": 158,
+      "median_seconds": 0.021668023000074754
+    },
+    "two_point_finite_difference": {
+      "success": true,
+      "objective": 3.0596347065841206e-11,
+      "iterations": 130,
+      "function_evaluations": 3633,
+      "gradient_evaluations": 173,
+      "median_seconds": 0.0770155249997515
+    },
+    "function_evaluation_reduction_factor": 22.99367088607595,
+    "median_speedup": 3.554340190588029
+  },
+  "legacy_problem_bank": {
+    "passed": 360,
+    "total": 360,
+    "reported_seconds": 10.2
+  }
+}

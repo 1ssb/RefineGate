@@ -1,0 +1,12 @@
+{
+  "raw_profile_artifact_policy": "local_only",
+  "raw_profile_artifacts_committed": false,
+  "reason": "Nsight .nsys-rep captures and exported .sqlite databases can contain process and environment metadata. Publish parsed summaries, not raw captures.",
+  "retained_summaries": [
+    "gpu/results/tables/profile_redesign_summary.json"
+  ],
+  "regeneration_commands": [
+    "gpu/scripts/run_profiling.sh",
+    "python gpu/profiling/parse_profiles.py"
+  ]
+}

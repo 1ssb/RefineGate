@@ -1,0 +1,145 @@
+{
+  "artifacts": {
+    "architecture_comparison": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/architecture_comparison_20260724T180605Z-architecture_comparison.json",
+    "compile_size_analysis": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/compile_size_analysis_20260724T180856Z-compile_size_analysis.json",
+    "correctness_log": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/current_cuda_tests_expression_20260724T185308Z.log",
+    "cpu_bundle_verify_log": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/cpu_bundle_verify_closing_20260724T182021Z.log",
+    "expression_program_overhead": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/expression_program_overhead_20260724T185047Z-expression_program_overhead.json",
+    "memory_benchmark": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/memory_benchmark_20260724T180704Z-memory_benchmark.json",
+    "profile_summary": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/tables/profile_redesign_summary.json",
+    "proxy_workloads": [
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_pde_20260724T181325Z-workload_pde.json",
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_likelihood_20260724T181329Z-workload_likelihood.json",
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_differentiable_optimization_20260724T181333Z-workload_differentiable_optimization.json"
+    ]
+  },
+  "best_inductor_speedup": null,
+  "best_peak_memory_reduction": null,
+  "blocking_failures": [
+    "canonical Python 3.11 / PyTorch >=2.10 CUDA environment has not been run",
+    "only one GPU architecture was tested",
+    "real validated scientific workloads were not tested",
+    "backend-integrated forced rewrites did not beat Inductor",
+    "registered custom-op integration does not yet preserve the direct save-all boundary schedule",
+    "workload proxies did not show meaningful end-to-end improvement",
+    "Nsight Compute counter evidence is unavailable due ERR_NVGPUCTRPERM"
+  ],
+  "chunked_kernel_implemented": true,
+  "correctness_passed": true,
+  "environment": {
+    "cuda_devices": [
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 0,
+        "multi_processor_count": 128,
+        "name": "NVIDIA GeForce RTX 4090",
+        "total_memory_bytes": 25241190400
+      }
+    ],
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": "16",
+      "OPENBLAS_NUM_THREADS": null,
+      "PYTORCH_CUDA_ALLOC_CONF": null,
+      "TRITON_CACHE_DIR": null
+    },
+    "executable": "/home/rudra/anaconda3/envs/bl-audit/bin/python",
+    "gcc": {
+      "output": [
+        "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "Copyright (C) 2023 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO",
+        "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        ""
+      ],
+      "returncode": 0
+    },
+    "gpp": {
+      "output": [
+        "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "Copyright (C) 2023 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO",
+        "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        ""
+      ],
+      "returncode": 0
+    },
+    "machine": "x86_64",
+    "ncu": {
+      "output": [
+        "NVIDIA (R) Nsight Compute Command Line Profiler",
+        "Copyright (c) 2018-2023 NVIDIA Corporation",
+        "Version 2022.4.1.0 (build 32308335) (public-release)"
+      ],
+      "returncode": 0
+    },
+    "nsys": {
+      "output": [
+        "NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0"
+      ],
+      "returncode": 0
+    },
+    "numpy": "2.2.6",
+    "nvcc": {
+      "output": [
+        "nvcc: NVIDIA (R) Cuda compiler driver",
+        "Copyright (c) 2005-2023 NVIDIA Corporation",
+        "Built on Fri_Jan__6_16:45:21_PST_2023",
+        "Cuda compilation tools, release 12.0, V12.0.140",
+        "Build cuda_12.0.r12.0/compiler.32267302_0"
+      ],
+      "returncode": 0
+    },
+    "nvidia_smi": {
+      "output": [
+        "NVIDIA GeForce RTX 4090, 24564 MiB, 575.64.03, P8, 210 MHz, 405 MHz, 21.98 W, 450.00 W"
+      ],
+      "returncode": 0
+    },
+    "platform": "Linux-6.11.0-24-generic-x86_64-with-glibc2.39",
+    "pytest": "8.4.1",
+    "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+    "scipy": "1.15.3",
+    "torch": {
+      "cuda_available": true,
+      "cuda_device_count": 1,
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "num_interop_threads": 16,
+      "num_threads": 16,
+      "version": "2.9.1+cu128"
+    },
+    "triton": "3.5.1"
+  },
+  "fused_kernel_implemented": true,
+  "gpu_architectures_tested": [
+    "NVIDIA GeForce RTX 4090 (Ada, compute capability 8.9)"
+  ],
+  "gpu_gate_passed": false,
+  "multi_gpu_claim_tested": false,
+  "real_workloads_tested": 0,
+  "supported_claims": [
+    "direct whole-tree Triton kernels reduce depth-5 fwd+bwd launches to one forward and one backward kernel",
+    "direct whole-tree and chunked EML kernels match first-order CUDA correctness tests",
+    "explicit ExpressionProgram/ExpressionForest MVP exists for balanced EML trees",
+    "measured ExpressionProgram.value_and_grad wrapper overhead is within 10% of raw direct kernels for depth 5 batch 256",
+    "registered custom op exposes fake/autograd/vmap hooks and can be lowered by Inductor",
+    "default backend auto policy safely falls back to Inductor after local calibration",
+    "forced rewrites reduce FX call nodes for matched EML regions"
+  ],
+  "traceable_operator_integration": true,
+  "unsupported_claims": [
+    "final GPU establishment",
+    "backend-integrated ArrayPull runtime superiority over TorchInductor",
+    "real scientific workload gains",
+    "cross-architecture reproducibility",
+    "Nsight Compute occupancy/register/memory-traffic conclusions",
+    "fused higher-order derivative implementation",
+    "complete mixed-operator ExpressionIR, trainable-constant forest gradient reductions, SymPy frontend, or SciPy adapter"
+  ],
+  "whole_tree_kernel_implemented": true
+}

@@ -1,0 +1,4 @@
+dimension,median_speedup_exact_ad_vs_two_point,function_evaluation_reduction_factor,objective_gap,solution_max_gap,exact_ad_objective_evaluations,finite_difference_objective_evaluations
+5,0.7023092588125778,6.0,4.85722573273506e-17,1.7675980068521113e-08,12,72
+20,2.0923160797019653,21.0,4.996003610813204e-16,4.0818990548752154e-08,32,672
+64,5.371533844786405,65.0,6.973588373426765e-16,6.179809047823781e-08,37,2405

@@ -1,0 +1,82 @@
+{
+  "artifacts": {
+    "architecture_comparison": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/architecture_comparison_20260724T180605Z-architecture_comparison.json",
+    "compile_size_analysis": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/compile_size_analysis_20260724T180856Z-compile_size_analysis.json",
+    "correctness_log": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/current_cuda_tests_expression_20260724T185308Z.log",
+    "cpu_bundle_verify_log": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/cpu_bundle_verify_closing_20260724T182021Z.log",
+    "expression_program_overhead": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/expression_program_overhead_20260724T185047Z-expression_program_overhead.json",
+    "memory_benchmark": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/memory_benchmark_20260724T180704Z-memory_benchmark.json",
+    "profile_summary": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/tables/profile_redesign_summary.json",
+    "proxy_workloads": [
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_pde_20260724T181325Z-workload_pde.json",
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_likelihood_20260724T181329Z-workload_likelihood.json",
+      "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/workload_differentiable_optimization_20260724T181333Z-workload_differentiable_optimization.json"
+    ]
+  },
+  "best_direct_kernel_inductor_speedup": {
+    "batch": 64,
+    "candidate": "whole_tree_save_all",
+    "ci_high": 2.0801247712475006,
+    "ci_low": 1.904453964890912,
+    "depth": 5,
+    "median": 1.9642364259544194
+  },
+  "best_direct_kernel_peak_memory_reduction": 0.17460317460317465,
+  "best_inductor_speedup": 0.8156359462552609,
+  "best_inductor_speedup_ci_low": 0.7888028633470314,
+  "best_peak_memory_reduction": 0.0,
+  "best_proxy_speedup": 1.007323809314034,
+  "blocking_failures": [
+    "forced backend-integrated ArrayPull rewrites were slower than Inductor on the measured rows",
+    "registered custom-op integration currently recomputes chunk boundaries in backward",
+    "auto profitability therefore falls back to Inductor by default",
+    "no workload proxy achieved a meaningful ArrayPull rewrite speedup or memory reduction",
+    "Nsight Compute counter collection failed with ERR_NVGPUCTRPERM",
+    "only one GPU architecture and non-canonical Python/PyTorch stack were tested"
+  ],
+  "chunked_kernel_implemented": true,
+  "compile_time_improvement": {
+    "arraypull_whole_tree_seconds": 0.10269374027848244,
+    "inductor_seconds": 1.4069124851375818,
+    "speedup": 13.700080270933263
+  },
+  "correctness_passed": true,
+  "cpu_bundle_verified": true,
+  "expression_program_direct_api_overhead": {
+    "artifact": "/home/rudra/projects/question_me_hard/arraypull_cpu_validation_bundle/gpu/results/raw/expression_program_overhead_20260724T185047Z-expression_program_overhead.json",
+    "bootstrap_median_95pct": {
+      "high": 0.9403408893218573,
+      "low": 0.9102063252150583,
+      "median": 0.920108706677586,
+      "resamples": 4000
+    },
+    "program_over_raw_median": 1.091097278618844,
+    "raw_over_program_median": 0.916508563989676
+  },
+  "higher_order_status": "PyTorch differentiable fallback remains; fused higher-order Triton path not implemented",
+  "local_gpu_gate_passed": false,
+  "profitability_model_implemented": true,
+  "qualifying_direct_kernel_rows": 8,
+  "qualifying_synthetic_rows": 0,
+  "supported_claims": [
+    "direct whole-tree Triton kernels reduce depth-5 fwd+bwd launches to one forward and one backward kernel",
+    "direct whole-tree and chunked EML kernels match first-order CUDA correctness tests",
+    "explicit ExpressionProgram/ExpressionForest MVP exists for balanced EML trees",
+    "measured ExpressionProgram.value_and_grad wrapper overhead is within 10% of raw direct kernels for depth 5 batch 256",
+    "registered custom op exposes fake/autograd/vmap hooks and can be lowered by Inductor",
+    "default backend auto policy safely falls back to Inductor after local calibration",
+    "forced rewrites reduce FX call nodes for matched EML regions"
+  ],
+  "traceable_operator_integration": true,
+  "unsupported_claims": [
+    "final GPU establishment",
+    "backend-integrated ArrayPull runtime superiority over TorchInductor",
+    "real scientific workload gains",
+    "cross-architecture reproducibility",
+    "Nsight Compute occupancy/register/memory-traffic conclusions",
+    "fused higher-order derivative implementation",
+    "complete mixed-operator ExpressionIR, trainable-constant forest gradient reductions, SymPy frontend, or SciPy adapter"
+  ],
+  "vmap_status": "registered chunked custom op passes vmap; legacy autograd.Function path remains expected xfail",
+  "whole_tree_kernel_implemented": true
+}

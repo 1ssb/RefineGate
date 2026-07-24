@@ -1,0 +1,39 @@
+{
+  "name": "full",
+  "seeds": [0, 1, 2, 3, 5, 7, 11, 17, 101, 2026],
+  "legacy": {
+    "run_full_problem_bank": true,
+    "run_paper_benchmark": true,
+    "paper_repeats": 7
+  },
+  "numpy": {
+    "directional_cases_per_seed": 256,
+    "vjp_reuse_widths": [1, 8, 32, 256, 4096, 16384],
+    "vjp_cotangents": [1, 2, 4, 8, 16, 32, 64, 128],
+    "eml_widths": [1, 16, 256, 4096, 16384],
+    "eml_depths": [1, 2, 4, 8, 16, 64, 256, 1024],
+    "timing_repeats": 15,
+    "timing_warmups": 5
+  },
+  "torch": {
+    "correctness_depths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "benchmark_depths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "batches": [1, 8, 64, 512, 2048],
+    "dtypes": ["float32", "float64"],
+    "threads": [1, 2, 4, 8],
+    "timing_repeats": 15,
+    "timing_warmups": 5,
+    "negative_controls": true,
+    "run_inductor": true,
+    "inductor_max_depth": 8
+  },
+  "optimization": {
+    "dimensions": [2, 5, 10, 20, 64, 128],
+    "repeats": 9,
+    "matrix_free_shapes": [[8, 16], [24, 48], [48, 96], [96, 192], [192, 384]]
+  },
+  "stress": {
+    "random_tree_cases": 2048,
+    "random_protocol_cases": 2048
+  }
+}

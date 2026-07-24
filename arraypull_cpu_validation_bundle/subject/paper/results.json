@@ -1,0 +1,95 @@
+{
+  "accuracy": {
+    "max_curve_fit_cost": 5.97598444937945e-17,
+    "max_curve_parameter_error": 6.60948919813803e-08,
+    "max_forward_directional_error": 2.2312844280558686e-10,
+    "max_gauss_newton_product_error": 1.3322676295501878e-15,
+    "max_jvp_vjp_transpose_error": 3.552713678800501e-15,
+    "max_reverse_protocol_directional_error": 2.4411322963047155e-10,
+    "median_curve_fit_iterations": 5.0
+  },
+  "checkpointing": {
+    "blocks": 20,
+    "checkpoint_nodes": 22,
+    "direct_nodes": 3002,
+    "gradient_max_error": 0.0,
+    "relative_time": {
+      "maximum": 0.9925859774049604,
+      "median": 0.9641180748885028,
+      "minimum": 0.9160597345452094
+    },
+    "retained_node_reduction_fraction": 0.9926715522984677,
+    "steps_per_block": 50
+  },
+  "correctness": {
+    "combined": {
+      "passed": 1493,
+      "total": 1493
+    },
+    "fundamental": {
+      "passed": 641,
+      "total": 641
+    },
+    "optimization": {
+      "passed": 464,
+      "total": 464
+    },
+    "robustness": {
+      "passed": 388,
+      "total": 388
+    }
+  },
+  "deep_tape": {
+    "active_nodes": 20001,
+    "gradient_error": 5.329070518200751e-15,
+    "steps": 10000
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "omp_num_threads": "1",
+    "openblas_num_threads": "1",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "python": "3.13.5"
+  },
+  "fused_eml": {
+    "chain_node_reduction_fraction": 0.5944272445820433,
+    "chain_nodes_decomposed": 323,
+    "chain_nodes_fused": 131,
+    "single_nodes_decomposed": 6,
+    "single_nodes_fused": 3,
+    "speedup": {
+      "maximum": 2.3019784969383297,
+      "median": 2.1203075348281892,
+      "minimum": 1.764129181461672
+    }
+  },
+  "generation_seconds": 16.15475866900033,
+  "interoperability": {
+    "max_scipy_solution_error": 1.6631673815936665e-10,
+    "numpy_functions": 14,
+    "numpy_ufuncs": 24,
+    "scipy_adapter_passed": 16,
+    "scipy_adapter_total": 16
+  },
+  "matrix_free_gauss_newton": {
+    "dense_jacobian_elements": 4608,
+    "matrix_free_largest_vector_elements": 96,
+    "max_error": 1.3322676295501878e-15,
+    "n_parameters": 48,
+    "n_residuals": 96,
+    "speedup": {
+      "maximum": 19.622184514334837,
+      "median": 18.928748950067757,
+      "minimum": 18.236724515013226
+    }
+  },
+  "repeats": 7,
+  "reusable_pullback": {
+    "speedup": {
+      "maximum": 4.134651207408432,
+      "median": 3.7096171839007686,
+      "minimum": 3.61967081122085
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "torch": "2.10.0+cpu",
+    "device": "cpu",
+    "device_name": "x86_64",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "rows": [
+    {
+      "depth": 5,
+      "leaves": 32,
+      "batch": 64,
+      "nodewise_s": 0.0007027530000414117,
+      "levelwise_s": 0.00020394300008774735,
+      "operator_s": 0.0002530649999243906,
+      "pullthrough_s": 0.00029735200041614007,
+      "levelwise_speedup": 3.445830451346941,
+      "operator_speedup": 2.776966393026995,
+      "pullthrough_speedup": 2.363370682080223,
+      "max_value_error": 0.0,
+      "max_grad_error": 0.0,
+      "rewrite": {
+        "trees_fused": 1,
+        "leaves_fused": 32,
+        "largest_depth": 5,
+        "call_nodes_before": 125,
+        "call_nodes_after": 3,
+        "call_node_reduction": 0.976
+      }
+    },
+    {
+      "depth": 8,
+      "leaves": 256,
+      "batch": 64,
+      "nodewise_s": 0.006457643000430835,
+      "levelwise_s": 0.00040754499968898017,
+      "operator_s": 0.0005212330006543198,
+      "pullthrough_s": 0.0005455789996631211,
+      "levelwise_speedup": 15.845226920607576,
+      "operator_speedup": 12.389167593618128,
+      "pullthrough_speedup": 11.836311523020935,
+      "max_value_error": 0.0,
+      "max_grad_error": 0.0,
+      "rewrite": {
+        "trees_fused": 1,
+        "leaves_fused": 256,
+        "largest_depth": 8,
+        "call_nodes_before": 1021,
+        "call_nodes_after": 3,
+        "call_node_reduction": 0.9970617042115573
+      }
+    },
+    {
+      "depth": 10,
+      "leaves": 1024,
+      "batch": 64,
+      "nodewise_s": 0.04635929299911368,
+      "levelwise_s": 0.0009067860000868677,
+      "operator_s": 0.0012287630006539985,
+      "pullthrough_s": 0.0012727789999189554,
+      "levelwise_speedup": 51.124844224185836,
+      "operator_speedup": 37.72842523288815,
+      "pullthrough_speedup": 36.42367842497843,
+      "max_value_error": 0.0,
+      "max_grad_error": 0.0,
+      "rewrite": {
+        "trees_fused": 1,
+        "leaves_fused": 1024,
+        "largest_depth": 10,
+        "call_nodes_before": 4093,
+        "call_nodes_after": 3,
+        "call_node_reduction": 0.9992670412900073
+      }
+    }
+  ]
+}

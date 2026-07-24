@@ -1,0 +1,37 @@
+{
+  "best_inductor_speedup": 1.31129028013125,
+  "best_peak_memory_reduction": null,
+  "blocking_failures": [
+    "canonical environment requires PyTorch >=2.10; captured 2.9.1+cu128",
+    "cross-architecture replication is incomplete",
+    "fewer than two real workloads beat Inductor by the required threshold",
+    "higher-order fused Triton backward is not implemented; double backward uses a PyTorch fallback",
+    "full Nsight Systems and Nsight Compute winning/losing profiler evidence is incomplete"
+  ],
+  "correctness_passed": true,
+  "fused_kernel_implemented": true,
+  "gpu_architectures_tested": [
+    {
+      "compute_capability": [
+        8,
+        9
+      ],
+      "name": "NVIDIA GeForce RTX 4090"
+    }
+  ],
+  "gpu_gate_passed": false,
+  "multi_gpu_claim_tested": false,
+  "profiler_traces": [],
+  "real_workloads_tested": 0,
+  "supported_claims": [
+    "A first experimental Triton EML tree path is implemented for selected CUDA tensor cases."
+  ],
+  "unsupported_claims": [
+    "GPU establishment gate passed",
+    "superiority over PyTorch Inductor",
+    "cross-architecture reproducibility",
+    "real-workload end-to-end gains",
+    "mixed-precision stability",
+    "multi-GPU scaling"
+  ]
+}

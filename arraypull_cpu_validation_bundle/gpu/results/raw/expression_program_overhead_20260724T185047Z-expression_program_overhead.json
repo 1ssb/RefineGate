@@ -1,0 +1,1532 @@
+{
+  "arguments": {
+    "batch": 256,
+    "depth": 5,
+    "forest_programs": 64,
+    "forest_samples": 128,
+    "quick": true,
+    "repeats": 60,
+    "seed": 2026,
+    "warmups": 20
+  },
+  "environment": {
+    "cuda_devices": [
+      {
+        "compute_capability": [
+          8,
+          9
+        ],
+        "index": 0,
+        "multi_processor_count": 128,
+        "name": "NVIDIA GeForce RTX 4090",
+        "total_memory_bytes": 25241190400
+      }
+    ],
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": "16",
+      "OPENBLAS_NUM_THREADS": null,
+      "PYTORCH_CUDA_ALLOC_CONF": null,
+      "TRITON_CACHE_DIR": null
+    },
+    "executable": "/home/rudra/anaconda3/envs/bl-audit/bin/python",
+    "gcc": {
+      "output": [
+        "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "Copyright (C) 2023 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO",
+        "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        ""
+      ],
+      "returncode": 0
+    },
+    "gpp": {
+      "output": [
+        "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "Copyright (C) 2023 Free Software Foundation, Inc.",
+        "This is free software; see the source for copying conditions.  There is NO",
+        "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        ""
+      ],
+      "returncode": 0
+    },
+    "machine": "x86_64",
+    "ncu": {
+      "output": [
+        "NVIDIA (R) Nsight Compute Command Line Profiler",
+        "Copyright (c) 2018-2023 NVIDIA Corporation",
+        "Version 2022.4.1.0 (build 32308335) (public-release)"
+      ],
+      "returncode": 0
+    },
+    "nsys": {
+      "output": [
+        "NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0"
+      ],
+      "returncode": 0
+    },
+    "numpy": "2.2.6",
+    "nvcc": {
+      "output": [
+        "nvcc: NVIDIA (R) Cuda compiler driver",
+        "Copyright (c) 2005-2023 NVIDIA Corporation",
+        "Built on Fri_Jan__6_16:45:21_PST_2023",
+        "Cuda compilation tools, release 12.0, V12.0.140",
+        "Build cuda_12.0.r12.0/compiler.32267302_0"
+      ],
+      "returncode": 0
+    },
+    "nvidia_smi": {
+      "output": [
+        "NVIDIA GeForce RTX 4090, 24564 MiB, 575.64.03, P8, 210 MHz, 405 MHz, 22.24 W, 450.00 W"
+      ],
+      "returncode": 0
+    },
+    "platform": "Linux-6.11.0-24-generic-x86_64-with-glibc2.39",
+    "pytest": "8.4.1",
+    "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:29:10) [GCC 14.3.0]",
+    "scipy": "1.15.3",
+    "torch": {
+      "cuda_available": true,
+      "cuda_device_count": 1,
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "num_interop_threads": 16,
+      "num_threads": 16,
+      "version": "2.9.1+cu128"
+    },
+    "triton": "3.5.1"
+  },
+  "forest": {
+    "depth": 5,
+    "forest_metadata": {
+      "compiled_kernel_grouping": "same topology_hash/operator_family/depth/dtype/device",
+      "implemented_loss": "mse_and_grad over predictions",
+      "input_layout": "[programs, leaves, samples]",
+      "programs": 64,
+      "signature": {
+        "depth": 5,
+        "domain_contracts": [
+          "log_right_positive_or_nan"
+        ],
+        "leaf_count": 32,
+        "operator_family": "eml",
+        "parameter_slots": 0,
+        "root": 62,
+        "topology_hash": "4dace32f53d21bb58f88ae13e7ef8abedd5ee03d83c55cd00fdb300bf9f06620"
+      }
+    },
+    "programs": 64,
+    "samples": 128,
+    "timing": {
+      "baseline": "expression_forest_mse_and_grad",
+      "orders": [
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ],
+        [
+          "expression_forest_mse_and_grad"
+        ]
+      ],
+      "peak_allocated_bytes": {
+        "expression_forest_mse_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 4326400.0,
+          "mean": 4326400.0,
+          "median": 4326400.0,
+          "minimum": 4326400.0,
+          "samples": [
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0,
+            4326400.0
+          ]
+        }
+      },
+      "peak_reserved_bytes": {
+        "expression_forest_mse_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 6291456.0,
+          "mean": 6291456.0,
+          "median": 6291456.0,
+          "minimum": 6291456.0,
+          "samples": [
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0,
+            6291456.0
+          ]
+        }
+      },
+      "repeats": 60,
+      "speedups": {
+        "expression_forest_mse_and_grad": {
+          "bootstrap_median_95pct": {
+            "high": 1.0,
+            "low": 1.0,
+            "median": 1.0,
+            "resamples": 4000
+          },
+          "summary": {
+            "count": 60,
+            "iqr": 0.0,
+            "maximum": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "minimum": 1.0,
+            "samples": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "timings_ms": {
+        "expression_forest_mse_and_grad": {
+          "count": 60,
+          "iqr": 0.013216003775596619,
+          "maximum": 0.13952000439167023,
+          "mean": 0.1078309327363968,
+          "median": 0.10369599983096123,
+          "minimum": 0.0963520035147667,
+          "samples": [
+            0.13926400244235992,
+            0.11264000087976456,
+            0.12185599654912949,
+            0.10883200168609619,
+            0.13952000439167023,
+            0.1013759970664978,
+            0.09945599734783173,
+            0.10553599894046783,
+            0.10239999741315842,
+            0.11446399986743927,
+            0.1210239976644516,
+            0.10547199845314026,
+            0.13760000467300415,
+            0.1013759970664978,
+            0.09839999675750732,
+            0.09948799759149551,
+            0.10444799810647964,
+            0.10473600029945374,
+            0.09932799637317657,
+            0.09836799651384354,
+            0.10505600273609161,
+            0.11267200112342834,
+            0.0989760011434555,
+            0.09907200187444687,
+            0.10316800326108932,
+            0.1308480054140091,
+            0.10444799810647964,
+            0.10035199671983719,
+            0.09728000313043594,
+            0.13116799294948578,
+            0.10038399696350098,
+            0.09747199714183807,
+            0.11776000261306763,
+            0.13222399353981018,
+            0.09910400211811066,
+            0.09830400347709656,
+            0.10543999820947647,
+            0.1013759970664978,
+            0.10639999806880951,
+            0.10035199671983719,
+            0.10143999755382538,
+            0.10646399855613708,
+            0.12390399724245071,
+            0.09971199929714203,
+            0.10035199671983719,
+            0.10073599964380264,
+            0.13340799510478973,
+            0.09798400104045868,
+            0.09696000069379807,
+            0.0963520035147667,
+            0.10422399640083313,
+            0.10751999914646149,
+            0.09728000313043594,
+            0.1085439994931221,
+            0.10623999685049057,
+            0.11264000087976456,
+            0.09830400347709656,
+            0.09827200323343277,
+            0.10035199671983719,
+            0.12172800302505493
+          ]
+        }
+      },
+      "warmups": 20
+    }
+  },
+  "program": {
+    "batch": 256,
+    "depth": 5,
+    "expression_program_over_raw_direct": {
+      "bootstrap_median_95pct": {
+        "high": 0.9403408893218573,
+        "low": 0.9102063252150583,
+        "median": 0.920108706677586,
+        "resamples": 4000
+      },
+      "median": 0.916508563989676,
+      "samples": [
+        0.8174442391840481,
+        0.9005025163844327,
+        1.0037735508034258,
+        1.0071271832898574,
+        0.9500000424430871,
+        0.8990435448353938,
+        0.901897027143826,
+        0.9625000166740699,
+        0.5777853235080491,
+        0.9122806737613209,
+        0.9248554582668908,
+        0.9868420691521039,
+        0.31395348886397767,
+        0.9212555469561784,
+        0.8697238499876608,
+        0.9102063252150583,
+        0.8913525614790992,
+        1.1441886066037228,
+        0.9189618663989937,
+        0.9127844268837667,
+        0.9469865939833159,
+        0.9453734417202784,
+        0.9133009924014085,
+        0.785714270865393,
+        0.9432703201395534,
+        0.8793103069770347,
+        0.913773790426215,
+        0.94350285421434,
+        3.1319820562731975,
+        0.8852459202154256,
+        0.8851871016832665,
+        0.9431817828543383,
+        0.8662696149892513,
+        0.8421052722846906,
+        0.9434266711133639,
+        0.9030837303751875,
+        0.9365351473089757,
+        0.9374999957893764,
+        0.8677469618978679,
+        0.8211538280715847,
+        0.9239606684328511,
+        0.9454545274149813,
+        0.960161629093936,
+        0.8690095777328606,
+        3.5932377010072787,
+        0.9700565318072972,
+        0.9557216759308004,
+        0.9475635315943343,
+        0.9148590462314674,
+        1.006138374549792,
+        0.8467261770709397,
+        0.9124999958659332,
+        0.9223946683331352,
+        0.9030171952827459,
+        0.927272703219975,
+        0.8724798634936449,
+        0.866666678793263,
+        0.9454545274149813,
+        0.9415509525542215,
+        0.9447544341601528
+      ]
+    },
+    "program_metadata": {
+      "checkpoint_interval": 2,
+      "device": null,
+      "domain": "propagate",
+      "hot_path": "direct whole-tree/chunked Triton kernels for CUDA balanced EML",
+      "ir": {
+        "depth": 5,
+        "domain_contracts": [
+          "log_right_positive_or_nan"
+        ],
+        "leaf_count": 32,
+        "operator_family": "eml",
+        "parameter_slots": 0,
+        "root": 62,
+        "topology_hash": "4dace32f53d21bb58f88ae13e7ef8abedd5ee03d83c55cd00fdb300bf9f06620"
+      },
+      "levels_per_kernel": null,
+      "memory_policy": "save_all"
+    },
+    "timing": {
+      "baseline": "raw_direct_value_and_grad",
+      "orders": [
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "expression_program_value_and_grad",
+          "raw_direct_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ],
+        [
+          "raw_direct_value_and_grad",
+          "expression_program_value_and_grad"
+        ]
+      ],
+      "peak_allocated_bytes": {
+        "expression_program_value_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 67584.0,
+          "mean": 67584.0,
+          "median": 67584.0,
+          "minimum": 67584.0,
+          "samples": [
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0
+          ]
+        },
+        "raw_direct_value_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 67584.0,
+          "mean": 67584.0,
+          "median": 67584.0,
+          "minimum": 67584.0,
+          "samples": [
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0,
+            67584.0
+          ]
+        }
+      },
+      "peak_reserved_bytes": {
+        "expression_program_value_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 2097152.0,
+          "mean": 2097152.0,
+          "median": 2097152.0,
+          "minimum": 2097152.0,
+          "samples": [
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0
+          ]
+        },
+        "raw_direct_value_and_grad": {
+          "count": 60,
+          "iqr": 0.0,
+          "maximum": 2097152.0,
+          "mean": 2097152.0,
+          "median": 2097152.0,
+          "minimum": 2097152.0,
+          "samples": [
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0,
+            2097152.0
+          ]
+        }
+      },
+      "repeats": 60,
+      "speedups": {
+        "expression_program_value_and_grad": {
+          "bootstrap_median_95pct": {
+            "high": 0.9415509525542215,
+            "low": 0.9102063252150583,
+            "median": 0.920108706677586,
+            "resamples": 4000
+          },
+          "summary": {
+            "count": 60,
+            "iqr": 0.06022331183259544,
+            "maximum": 3.5932377010072787,
+            "mean": 0.9855018238567269,
+            "median": 0.920108706677586,
+            "minimum": 0.31395348886397767,
+            "samples": [
+              0.8174442391840481,
+              0.9005025163844327,
+              1.0037735508034258,
+              1.0071271832898574,
+              0.9500000424430871,
+              0.8990435448353938,
+              0.901897027143826,
+              0.9625000166740699,
+              0.5777853235080491,
+              0.9122806737613209,
+              0.9248554582668908,
+              0.9868420691521039,
+              0.31395348886397767,
+              0.9212555469561784,
+              0.8697238499876608,
+              0.9102063252150583,
+              0.8913525614790992,
+              1.1441886066037228,
+              0.9189618663989937,
+              0.9127844268837667,
+              0.9469865939833159,
+              0.9453734417202784,
+              0.9133009924014085,
+              0.785714270865393,
+              0.9432703201395534,
+              0.8793103069770347,
+              0.913773790426215,
+              0.94350285421434,
+              3.1319820562731975,
+              0.8852459202154256,
+              0.8851871016832665,
+              0.9431817828543383,
+              0.8662696149892513,
+              0.8421052722846906,
+              0.9434266711133639,
+              0.9030837303751875,
+              0.9365351473089757,
+              0.9374999957893764,
+              0.8677469618978679,
+              0.8211538280715847,
+              0.9239606684328511,
+              0.9454545274149813,
+              0.960161629093936,
+              0.8690095777328606,
+              3.5932377010072787,
+              0.9700565318072972,
+              0.9557216759308004,
+              0.9475635315943343,
+              0.9148590462314674,
+              1.006138374549792,
+              0.8467261770709397,
+              0.9124999958659332,
+              0.9223946683331352,
+              0.9030171952827459,
+              0.927272703219975,
+              0.8724798634936449,
+              0.866666678793263,
+              0.9454545274149813,
+              0.9415509525542215,
+              0.9447544341601528
+            ]
+          }
+        },
+        "raw_direct_value_and_grad": {
+          "bootstrap_median_95pct": {
+            "high": 1.0,
+            "low": 1.0,
+            "median": 1.0,
+            "resamples": 4000
+          },
+          "summary": {
+            "count": 60,
+            "iqr": 0.0,
+            "maximum": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "minimum": 1.0,
+            "samples": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "timings_ms": {
+        "expression_program_value_and_grad": {
+          "count": 60,
+          "iqr": 0.004095997661352158,
+          "maximum": 0.17612800002098083,
+          "mean": 0.06216640006750822,
+          "median": 0.05902399867773056,
+          "minimum": 0.055296000093221664,
+          "samples": [
+            0.07887999713420868,
+            0.063680000603199,
+            0.05936000123620033,
+            0.058368001133203506,
+            0.06143999844789505,
+            0.06022400036454201,
+            0.059039998799562454,
+            0.06143999844789505,
+            0.0942080020904541,
+            0.058368001133203506,
+            0.05536000058054924,
+            0.058368001133203506,
+            0.17612800002098083,
+            0.058111999183893204,
+            0.06140799820423126,
+            0.05737600103020668,
+            0.05772799998521805,
+            0.058368001133203506,
+            0.060416001826524734,
+            0.05907199904322624,
+            0.05734400078654289,
+            0.05740800127387047,
+            0.05942400172352791,
+            0.07168000191450119,
+            0.05753599852323532,
+            0.05939200147986412,
+            0.057151999324560165,
+            0.05663999915122986,
+            0.06473600119352341,
+            0.062463998794555664,
+            0.062431998550891876,
+            0.05632000043988228,
+            0.05910399928689003,
+            0.06444799900054932,
+            0.05939200147986412,
+            0.058111999183893204,
+            0.05596800148487091,
+            0.055296000093221664,
+            0.061216000467538834,
+            0.06656000018119812,
+            0.05849599838256836,
+            0.05632000043988228,
+            0.055424001067876816,
+            0.060095999389886856,
+            0.062463998794555664,
+            0.05663999915122986,
+            0.05564799904823303,
+            0.060416001826524734,
+            0.059007998555898666,
+            0.05734400078654289,
+            0.06451199948787689,
+            0.05632000043988228,
+            0.05772799998521805,
+            0.05939200147986412,
+            0.05632000043988228,
+            0.06348799914121628,
+            0.06143999844789505,
+            0.05632000043988228,
+            0.055296000093221664,
+            0.05734400078654289
+          ]
+        },
+        "raw_direct_value_and_grad": {
+          "count": 60,
+          "iqr": 0.002256002277135849,
+          "maximum": 0.22444799542427063,
+          "mean": 0.05991626636435588,
+          "median": 0.054096000269055367,
+          "minimum": 0.05119999870657921,
+          "samples": [
+            0.0644799992442131,
+            0.05734400078654289,
+            0.05958399921655655,
+            0.05878400057554245,
+            0.058368001133203506,
+            0.0541439987719059,
+            0.053247999399900436,
+            0.05913599953055382,
+            0.05443200096487999,
+            0.053247999399900436,
+            0.05119999870657921,
+            0.0575999990105629,
+            0.055296000093221664,
+            0.05353600159287453,
+            0.053408000618219376,
+            0.05222399905323982,
+            0.05145600065588951,
+            0.06678400188684464,
+            0.05552000179886818,
+            0.05392000079154968,
+            0.05430399999022484,
+            0.05427199974656105,
+            0.05427199974656105,
+            0.05632000043988228,
+            0.05427199974656105,
+            0.05222399905323982,
+            0.05222399905323982,
+            0.05344000086188316,
+            0.2027519941329956,
+            0.055296000093221664,
+            0.05526399984955788,
+            0.053119998425245285,
+            0.05119999870657921,
+            0.05427199974656105,
+            0.05603199824690819,
+            0.052480001002550125,
+            0.05241600051522255,
+            0.05183999985456467,
+            0.053119998425245285,
+            0.054655998945236206,
+            0.054048001766204834,
+            0.053247999399900436,
+            0.05321599915623665,
+            0.05222399905323982,
+            0.22444799542427063,
+            0.0549440011382103,
+            0.05318399891257286,
+            0.05724800005555153,
+            0.05398400127887726,
+            0.05769599974155426,
+            0.05462399870157242,
+            0.051392000168561935,
+            0.053247999399900436,
+            0.05363199859857559,
+            0.05222399905323982,
+            0.05539200082421303,
+            0.053247999399900436,
+            0.053247999399900436,
+            0.05206400156021118,
+            0.05417599901556969
+          ]
+        }
+      },
+      "warmups": 20
+    }
+  },
+  "run_id": "20260724T185047Z-expression_program_overhead"
+}

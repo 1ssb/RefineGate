@@ -1,0 +1,12 @@
+{
+  "raw_profile_artifact_policy": "local_only",
+  "raw_profile_artifacts_committed": false,
+  "reason": "Nsight .nsys-rep captures and exported .sqlite databases were removed from the published frozen preliminary run because raw profiler artifacts can contain process and environment metadata.",
+  "retained_summaries": [
+    "gpu/results/tables/profile_index.json"
+  ],
+  "regeneration_commands": [
+    "gpu/scripts/run_profiling.sh",
+    "python gpu/profiling/parse_profiles.py"
+  ]
+}

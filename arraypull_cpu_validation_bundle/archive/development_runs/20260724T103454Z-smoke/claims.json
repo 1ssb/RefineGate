@@ -1,0 +1,64 @@
+{
+  "claims": {
+    "C1_correctness_and_AD_semantics": {
+      "evidence": {
+        "checks_passed": 117,
+        "checks_total": 118,
+        "correctness_failures": 1
+      },
+      "permitted_wording": "No correctness claim is permitted until the listed failures are resolved.",
+      "status": "FAILED"
+    },
+    "C2_fused_EML_CPU_gain": {
+      "evidence": {
+        "tested_rows": 9,
+        "winning_rows_95pct_CI_above_1": 7
+      },
+      "permitted_wording": "Fused EML reduces tape structure and is faster on the specified CPU cases whose paired confidence interval excludes 1.",
+      "status": "ESTABLISHED_ON_TESTED_CPU_GRID"
+    },
+    "C3_reusable_pullback_CPU_gain": {
+      "evidence": {
+        "tested_rows": 4,
+        "winning_rows_95pct_CI_above_1": 2
+      },
+      "status": "ESTABLISHED_ON_TESTED_CPU_GRID"
+    },
+    "C4_one_line_ArrayPull_backend_CPU_gain": {
+      "evidence": {
+        "tested_depth_ge_5_rows": 2,
+        "winning_depth_ge_5_rows_95pct_CI_above_1": 2
+      },
+      "scope": "Exact balanced homogeneous EML trees accepted by the conservative FX matcher; rejected graphs fall back unchanged.",
+      "status": "ESTABLISHED_FOR_MATCHED_BALANCED_TREES"
+    },
+    "C5_advantage_over_TorchInductor_CPU": {
+      "evidence": {
+        "rows_over_1_05x": 0,
+        "tested_rows": 0
+      },
+      "status": "NOT_ESTABLISHED",
+      "warning": "Steady-state crossover data do not by themselves establish framework-wide SOTA; compile latency and real workloads must also be considered."
+    },
+    "C6_GPU_performance_or_scalability": {
+      "evidence": {
+        "cuda_available": false,
+        "torch": "2.10.0+cpu"
+      },
+      "permitted_wording": "No GPU performance, memory, kernel-fusion, or scaling claim is established by this CPU campaign.",
+      "status": "NOT_TESTED"
+    },
+    "C7_PyTorch_upstream_readiness": {
+      "requirements_remaining": [
+        "real scientific workloads against eager and Inductor",
+        "dynamic-shape and aliasing coverage",
+        "device-specific kernel or compiler lowering",
+        "CUDA evidence for accelerator-facing claims",
+        "multi-platform CI and maintainability review"
+      ],
+      "status": "RESEARCH_PROTOTYPE"
+    }
+  },
+  "profile": "smoke",
+  "rule": "Only wording under a claim whose status is ESTABLISHED may be used as an empirical conclusion; PRELIMINARY and NOT_TESTED must remain qualified."
+}

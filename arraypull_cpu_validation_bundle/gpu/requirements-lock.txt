@@ -1,0 +1,8 @@
+# Generated lock placeholder for the GPU establishment phase.
+# Replace with `pip freeze` from the canonical Python 3.11, PyTorch >=2.10 CUDA env.
+numpy
+scipy
+pytest
+psutil
+torch>=2.10
+triton

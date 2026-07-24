@@ -1,0 +1,16 @@
+{
+  "checks_passed": 722,
+  "checks_total": 722,
+  "profile": "standard",
+  "run_id": "20260724T164835Z-standard",
+  "source": "../results.json",
+  "tables": [
+    "matrix_free_gauss_newton.csv",
+    "numpy_fused_eml.csv",
+    "numpy_reusable_vjp.csv",
+    "scipy_exact_ad.csv",
+    "torch_inductor_crossover.csv",
+    "torch_tree_cpu.csv",
+    "validation_suites.csv"
+  ]
+}

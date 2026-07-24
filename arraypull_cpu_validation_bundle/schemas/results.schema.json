@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arraypull.local/schemas/results.schema.json",
+  "title": "ArrayPull CPU validation result",
+  "type": "object",
+  "required": ["run_id", "config", "environment", "checks", "claims", "timings_seconds"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "config": {
+      "type": "object",
+      "required": ["name", "seeds", "legacy", "numpy", "torch", "optimization", "stress"]
+    },
+    "environment": {"type": "object"},
+    "checks": {
+      "type": "object",
+      "required": ["passed", "total", "suites", "checks", "failures"],
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0},
+        "suites": {"type": "object"},
+        "checks": {"type": "array"},
+        "failures": {"type": "array"}
+      }
+    },
+    "claims": {"$ref": "claims.schema.json"},
+    "timings_seconds": {"type": "object"}
+  },
+  "additionalProperties": true
+}
