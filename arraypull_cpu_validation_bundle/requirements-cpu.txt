@@ -1,6 +1,6 @@
 # Tested reference environment:
 # Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, PyTorch 2.10.0+cpu, psutil 7.2.2
 numpy>=1.22
-scipy>=1.10
+scipy>=1.15.3
 torch>=2.10
 psutil>=5.9
