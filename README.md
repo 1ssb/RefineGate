@@ -20,7 +20,20 @@ such a high-fidelity fit.
 
 ## Current state
 
-The repository contains the first offline replay foundation:
+RefineGate v1 is closed with `STOP_OFFLINE`. The mandatory native-selection
+qualification found `STOP_PROTOCOL_HOST_MISMATCH` before event-sink
+instrumentation or result-bearing execution.
+
+PySR 1.5.10's native 15-member parent tournaments are large enough for the
+frozen budget, but independently resample an evolving 32-member population.
+Under the frozen search configuration, one host iteration contains at least
+90 tournament memberships but at most 44 distinct host candidate identities.
+Identity reuse is therefore unavoidable, while generated children can enter
+zero, one, or multiple later tournaments. Protocol v1 requires every generated
+candidate exactly once and forbids assigning one candidate to multiple pools.
+Synthetic occurrence IDs or combined tournaments would conceal the mismatch.
+
+The repository retains the offline replay foundation:
 
 - strict candidate-trajectory and passive-capture schemas;
 - uniform, checksum-bound external oracle fitting;
@@ -32,10 +45,12 @@ The repository contains the first offline replay foundation:
 - a machine-recomputed 20% continuation gate;
 - frozen `refinegate_v1` tasks, budgets, fitting policy, and metrics.
 
-No result-bearing RefineGate experiment has run yet. A complete passive
-all-generated PySR/SymbolicRegression event capture and one declared strong
-oracle provider are still required. Hall-of-fame and population snapshots are
-accepted only as qualification inputs and cannot clear the gate.
+No result-bearing capture was authorized. Passivity runs, datasets, the
+160-capture matrix, oracle fitting, FP64 probes, policy replay, and the
+continuation gate were not run after the mandatory hard stop. The final and
+qualification decisions are recorded in
+[`REFINEGATE_FINAL_DECISION.json`](REFINEGATE_FINAL_DECISION.json) and
+[`QUALIFICATION_DECISION.json`](QUALIFICATION_DECISION.json).
 
 ## Offline workflow
 
@@ -81,10 +96,11 @@ python experiments/analyze_selection_budget.py \
   --output results/refinegate/analysis.json
 ```
 
-The hard gate is evaluated at a 20% expensive-fit budget. RefineGate must
-achieve either Recall@10% of at least 95% or reduce false discards by at least
-50%, while using at least three times fewer expensive fits than full
-refinement. Failure stops the project before live PySR integration.
+The frozen hard gate would have been evaluated at a 20% expensive-fit budget.
+RefineGate had to achieve either Recall@10% of at least 95% or reduce false
+discards by at least 50%, while using at least three times fewer expensive fits
+than full refinement. Qualification failed first, so those performance metrics
+remain unsupported and live PySR integration is not authorized.
 
 Run the focused implementation checks with:
 

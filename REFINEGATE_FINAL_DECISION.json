@@ -1,0 +1,55 @@
+{
+  "blocking_failures": [
+    "STOP_PROTOCOL_HOST_MISMATCH"
+  ],
+  "candidate_count": 0,
+  "capture_count": 0,
+  "decision": "STOP_OFFLINE",
+  "decision_pool_count": 0,
+  "expected_capture_count": 160,
+  "false_discard_criterion_passed": false,
+  "false_discard_rate": null,
+  "false_discard_reduction": null,
+  "false_discard_reduction_ci95": null,
+  "full_refinement_work_reduction": null,
+  "gate_passed": false,
+  "input_sha256": {
+    "configs/refinegate_v1/budgets.yaml": "0c99049a42f8de8d47a6a84175b3aee146e3b53d294ef4d785a026c4f4d354c3",
+    "configs/refinegate_v1/fitting.yaml": "1ea50b68f7dfb5ebbd1d0921c0a61308500bd69654c7b55b51d78fb5c1a99be9",
+    "configs/refinegate_v1/metrics.yaml": "cd1a0acb061f924b1754e332577abb2e48bd897ecf9cfe4efb27a27ce91bc08c",
+    "configs/refinegate_v1/tasks.yaml": "ae7ebd2ac8fd4562597d3e2006cc1665eb95156851d13e7adae0169fe4ae2fcd",
+    "pysr/sr.py": "f09567fcb5a81faf4d3fed5eb273229b12f0bdf18f22333db9a0666574144567",
+    "symbolicregression/Project.toml": "4ce454f979cb777017c0b5902dbb3461622d092e196c54f71d0cba69b130f2f2",
+    "symbolicregression/src/Population.jl": "cd621d201804c35bc93de1c307359ca5a8e698ad20e939b71cf688d0f97b167c",
+    "symbolicregression/src/RegularizedEvolution.jl": "e7cebbe8461747bddd280773ee1d18a203d9a8859f74cedfcac2b5cbd3fd42c2",
+    "symbolicregression/src/SingleIteration.jl": "c4013fa90138c411415607b2994462cc4ee5c597479d62a0cb5b0463fbff0288"
+  },
+  "negative_controls": [],
+  "oracle_coverage": 0.0,
+  "primary_budget_fraction": 0.2,
+  "probe_coverage": 0.0,
+  "qualification_passed": false,
+  "recall_at_k": null,
+  "recall_at_k_ci95": null,
+  "recall_criterion_passed": false,
+  "repository_commit": "7acc23d90f8efc1ec325324621dc1998bb86588f",
+  "schema_version": 1,
+  "selection_fraction": 0.1,
+  "study_id": "refinegate_offline_replay_v1",
+  "supported_claims": [
+    "The exact PySR 1.5.10 and compatible SymbolicRegression.jl 1.11.3 source pair was audited.",
+    "The native parent-selection pool contains 15 candidates.",
+    "The frozen host configuration necessarily reuses host candidate identities across native tournament decisions.",
+    "Protocol v1 cannot capture every generated candidate in exactly one native decision pool without synthetic regrouping.",
+    "No result-bearing capture or live integration was authorized."
+  ],
+  "task_family_results": {},
+  "unsupported_claims": [
+    "RefineGate's Recall@10% under a 20% fitting budget.",
+    "RefineGate's false-discard reduction under a 20% fitting budget.",
+    "RefineGate's work reduction or selective-evaluation wall time.",
+    "Any task-family performance comparison.",
+    "Any benefit from live PySR integration."
+  ],
+  "work_reduction_criterion_passed": false
+}
