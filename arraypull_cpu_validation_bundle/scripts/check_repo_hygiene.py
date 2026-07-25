@@ -18,6 +18,10 @@ ALLOWED_PLACEHOLDERS = {
     f"{PROJECT_PREFIX}gpu/results/.gitkeep",
 }
 FORBIDDEN_PREFIXES = (
+    "results/",
+    ".refinegate-cache/",
+    "dist/",
+    "build/",
     f"{PROJECT_PREFIX}archive/",
     f"{PROJECT_PREFIX}reference_results/",
     f"{PROJECT_PREFIX}results/",

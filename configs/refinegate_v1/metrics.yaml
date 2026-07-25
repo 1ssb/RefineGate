@@ -1,0 +1,33 @@
+schema_version: 1
+study_id: refinegate_offline_replay_v1
+frozen: true
+
+primary:
+  - oracle_top_k_recall
+  - false_discard_rate
+  - full_refinement_count
+  - full_refinement_work_reduction
+  - fitting_wall_time
+  - selection_regret
+
+secondary:
+  - exact_structures_retained
+  - oracle_structure_recall
+  - accuracy_complexity_frontier
+  - probe_count
+  - probe_wall_time
+
+selection:
+  top_fraction: 0.10
+  tie_breaking:
+    - score_ascending
+    - complexity_ascending
+    - candidate_id_lexicographic
+
+integrity:
+  require_passive_all_generated_capture: true
+  require_uniform_oracle_identity_and_config_hash: true
+  require_oracle_result_for_every_candidate: true
+  forbid_oracle_features_in_allocation_policy: true
+  strict_json_no_nan_or_infinity: true
+  incomplete_snapshots_are_qualification_only: true

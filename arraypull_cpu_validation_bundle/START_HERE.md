@@ -1,4 +1,8 @@
-# CurvSift — reproducible validation handoff
+# CurvSift — archived reproducible validation handoff
+
+> **Archived 2026-07-26.** The active project is RefineGate at repository
+> root. This handoff remains available only for historical reproduction and
+> claim auditing.
 
 This directory contains the source, configurations, and reports for the
 original CPU campaign and the later GPU ranking and controlled live-search

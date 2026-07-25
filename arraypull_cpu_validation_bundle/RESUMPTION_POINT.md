@@ -2,6 +2,10 @@
 
 Updated: 2026-07-26
 
+> **Superseded by RefineGate.** Do not resume this transfer branch. CurvSift is
+> retained only as a possible FP64 one-step allocation probe, and ArrayPull is
+> archived.
+
 ## Current Identity
 
 > CurvSift uses Gauss-Newton lookahead to rank symbolic programs by

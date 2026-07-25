@@ -2,6 +2,10 @@
 
 Updated: 2026-07-26
 
+Archive note: this report records the final CurvSift/ArrayPull state before the
+RefineGate pivot. ArrayPull is frozen; none of the future systems branches
+below are active work.
+
 Status: evidence-backed research prototype with a bounded ranking and cached
 live-search result. The transfer-v1 continuation is stopped at numerical
 containment; the project is not GPU-established or main-track ready.

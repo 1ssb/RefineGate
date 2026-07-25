@@ -1,4 +1,9 @@
-# CurvSift — Source and Validation Repository
+# CurvSift / ArrayPull — Archived Source and Validation Repository
+
+> **Archived 2026-07-26.** This directory is preserved for reproducibility.
+> Active work has moved to repository-level RefineGate. See
+> [`ARCHIVED.md`](ARCHIVED.md); do not extend the compiler, GPU, or systems
+> tracks.
 
 This repository contains the implementation, validation harness, experiment
 configurations, and evidence-backed reports for **CurvSift**, a Gauss–Newton

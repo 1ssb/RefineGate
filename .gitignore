@@ -39,6 +39,8 @@ venv/
 
 # Generated validation evidence. Keep source, configs, tests, and reports in
 # Git; publish full run outputs separately as release/research artifacts.
+/results/
+/.refinegate-cache/
 /arraypull_cpu_validation_bundle/MANIFEST.sha256
 /arraypull_cpu_validation_bundle/results/*
 !/arraypull_cpu_validation_bundle/results/.gitkeep
