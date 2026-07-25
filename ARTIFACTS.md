@@ -26,3 +26,8 @@ b88fe29c572a13001617948550e25b5f6bf1ff12a6d9687aae8249c39138b553
 ```
 
 Do not commit that ZIP or restore its generated contents into Git.
+
+The extracted RefineReplay package and its release assets live only in the
+separate [RefineReplay repository](https://github.com/1ssb/RefineReplay).
+Wheels, source distributions, manifests, and build directories from that
+project must not be copied or committed here.

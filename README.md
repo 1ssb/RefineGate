@@ -1,4 +1,12 @@
-# RefineGate
+# RefineGate (research archive)
+
+> [!IMPORTANT]
+> RefineGate protocol v1 is permanently closed with `STOP_OFFLINE` after
+> `STOP_PROTOCOL_HOST_MISMATCH`. Its final result-bearing state is preserved at
+> [`refinegate-protocol-v1-stop`](https://github.com/1ssb/RefineGate/tree/refinegate-protocol-v1-stop).
+> The reusable host-independent core now continues separately as
+> [RefineReplay](https://github.com/1ssb/RefineReplay), whose private alpha is
+> [`v0.1.0a1`](https://github.com/1ssb/RefineReplay/releases/tag/v0.1.0a1).
 
 > **Fit only when the ranking could change.**
 
@@ -44,6 +52,11 @@ The repository retains the offline replay foundation:
   metrics;
 - a machine-recomputed 20% continuation gate;
 - frozen `refinegate_v1` tasks, budgets, fitting policy, and metrics.
+
+The generic record, JSONL, checksum, oracle-boundary, and hard-budget
+primitives were extracted into RefineReplay without the RefineGate policy,
+host integration, or any performance claim. No RefineReplay distribution is
+built or released from this archive.
 
 No result-bearing capture was authorized. Passivity runs, datasets, the
 160-capture matrix, oracle fitting, FP64 probes, policy replay, and the
@@ -111,7 +124,7 @@ ruff check refinegate experiments tests
 
 ## Scope boundary
 
-The active project will not build:
+This archived project will not build:
 
 - a live PySR modification before offline replay passes;
 - GPU or Triton code;
