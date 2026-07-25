@@ -1,0 +1,68 @@
+defaults:
+  - _self_
+
+experiment:
+  name: heterogeneous_correctness
+  seed: 20260729
+  population: 2048
+  train_samples: 257
+  validation_samples: 257
+  parameter_slots: 4
+  variables: [x0, x1]
+  max_nodes: 16
+  max_stack: 8
+  random_depth: 3
+  initial_parameter_range: [-1.0, 1.0]
+  bank_seeds: [0, 1, 2, 3, 4]
+  reference_subset: 64
+  category_fractions:
+    correct: 0.01
+    equivalent: 0.0
+    one_edit: 0.0
+    two_edit: 0.0
+    competitor: 0.0
+    random: 0.94
+    invalid: 0.05
+    overparameterized: 0.0
+  noise: 0.0
+
+lookahead:
+  damping: 1.0e-2
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  max_step_norm: 10.0
+  max_abs_parameter: 1.0e4
+
+reference:
+  full_steps: 1
+  acceptance_threshold: 1.0e-4
+  minimum_stable_fraction: 0.90
+
+tolerances:
+  loss_atol: 1.0e-5
+  loss_rtol: 2.0e-4
+  gradient_atol: 2.0e-5
+  gradient_rtol: 5.0e-4
+  normal_atol: 5.0e-5
+  normal_rtol: 1.0e-3
+  required_close_fraction: 0.999
+  psd_relative_tolerance: 2.0e-5
+
+equation:
+  name: mixed_correctness
+  tokens: [p0, x0, mul, p1, x1, square, mul, add, p2, add]
+  true_parameters: [0.8, -0.35, 0.2, 0.0]
+  ranges: [[-1.0, 1.0], [-1.0, 1.0]]
+  competitors:
+    - [p0, x0, mul, p1, add]
+
+output:
+  directory: gpu/results/heterogeneous_correctness
+  decision: gpu/results/heterogeneous_correctness/heterogeneous_correctness_decision.json
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

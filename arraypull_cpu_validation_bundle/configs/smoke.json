@@ -1,0 +1,37 @@
+{
+  "name": "smoke",
+  "seeds": [0, 2026],
+  "legacy": {
+    "run_full_problem_bank": false,
+    "run_paper_benchmark": false
+  },
+  "numpy": {
+    "directional_cases_per_seed": 8,
+    "vjp_reuse_widths": [32, 256],
+    "vjp_cotangents": [1, 8],
+    "eml_widths": [1, 64, 1024],
+    "eml_depths": [1, 8, 64],
+    "timing_repeats": 5,
+    "timing_warmups": 2
+  },
+  "torch": {
+    "correctness_depths": [1, 2, 5],
+    "benchmark_depths": [3, 5],
+    "batches": [8, 64],
+    "dtypes": ["float64"],
+    "threads": [1],
+    "timing_repeats": 5,
+    "timing_warmups": 2,
+    "negative_controls": true,
+    "run_inductor": false
+  },
+  "optimization": {
+    "dimensions": [5, 20],
+    "repeats": 2,
+    "matrix_free_shapes": [[8, 16], [24, 48]]
+  },
+  "stress": {
+    "random_tree_cases": 16,
+    "random_protocol_cases": 16
+  }
+}

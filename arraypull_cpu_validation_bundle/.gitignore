@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/*.log
+
+# Nsight captures can embed process and environment metadata. Keep parsed
+# summaries in results/tables, but do not publish raw profiler databases.
+gpu/results/profiles/*.nsys-rep
+gpu/results/profiles/*.sqlite
+gpu/results/runs/*/profiles/*.nsys-rep
+gpu/results/runs/*/profiles/*.sqlite
+gpu/results/paper/profiles/*.nsys-rep
+gpu/results/paper/profiles/*.sqlite

@@ -1,0 +1,32 @@
+defaults:
+  - _self_
+
+input:
+  ranking_raw: gpu/results/ranking_fidelity/20260725T070255Z-ranking_fidelity/raw.json
+  structural_raw: gpu/results/structural_amortization/20260725T071025Z-structural_amortization/raw.json
+
+analysis:
+  seed: 20260728
+  bootstrap_resamples: 10000
+
+gate:
+  top_recall_absolute_gain: 0.10
+  false_discard_relative_reduction: 0.25
+  kendall_absolute_gain: 0.15
+  required_family_fraction: 0.50
+  directional_ci_lower_bound: 0.0
+  cross_framework_min_top_recall: 0.99
+  cross_framework_min_kendall_tau: 0.99
+  cross_framework_max_competitive_p99_relative_difference: 5.0e-3
+
+output:
+  analysis: gpu/results/ranking_fidelity/20260725T070255Z-ranking_fidelity/paired_analysis.json
+  strict_decision: gpu/results/ranking_fidelity/20260725T070255Z-ranking_fidelity/decision_strict.json
+  latest_decision: gpu/results/ranking_fidelity/ranking_fidelity_decision.json
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

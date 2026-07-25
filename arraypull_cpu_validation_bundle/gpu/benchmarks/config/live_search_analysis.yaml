@@ -1,0 +1,27 @@
+defaults:
+  - _self_
+
+input:
+  raw: gpu/results/live_search/20260725T121819Z-live_search/raw.json
+
+analysis:
+  seed: 20260730
+  bootstrap_resamples: 10000
+
+gate:
+  exact_recovery_gain: 0.10
+  full_refinement_reduction: 0.30
+  candidate_reduction: 0.20
+  directional_ci_lower_bound: 0.0
+
+output:
+  analysis: gpu/results/live_search/20260725T121819Z-live_search/paired_analysis.json
+  decision: gpu/results/live_search/20260725T121819Z-live_search/decision.json
+  latest_decision: gpu/results/live_search/live_search_decision.json
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

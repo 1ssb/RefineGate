@@ -1,0 +1,44 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Build and release outputs
+/dist/
+/build/
+/*.zip
+/*.tar
+/*.tar.gz
+
+# Generated validation evidence. Keep source, configs, tests, and reports in
+# Git; publish full run outputs separately as release/research artifacts.
+/arraypull_cpu_validation_bundle/MANIFEST.sha256
+/arraypull_cpu_validation_bundle/results/*
+!/arraypull_cpu_validation_bundle/results/.gitkeep
+/arraypull_cpu_validation_bundle/reference_results/
+/arraypull_cpu_validation_bundle/archive/
+/arraypull_cpu_validation_bundle/gpu/results/*
+!/arraypull_cpu_validation_bundle/gpu/results/.gitkeep
+/arraypull_cpu_validation_bundle/gpu/conda-explicit-*.txt
+/arraypull_cpu_validation_bundle/gpu/requirements-lock*.txt
+
+# Generated paper and profiler outputs
+/arraypull_cpu_validation_bundle/subject/paper/paper.pdf
+/arraypull_cpu_validation_bundle/subject/paper/rendered/
+/arraypull_cpu_validation_bundle/subject/paper/results.json
+/arraypull_cpu_validation_bundle/subject/paper/results_recheck.json
+/arraypull_cpu_validation_bundle/subject/paper/results.tex
+*.nsys-rep
+*.sqlite

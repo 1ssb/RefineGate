@@ -1,0 +1,40 @@
+defaults:
+  - _self_
+
+problem:
+  programs: 2048
+  samples: 512
+  parameter_slots: 1
+  steps: 12
+  family: parameter_left
+  noise: 0.0
+  seed: 20260725
+  alpha: 0.1
+
+profile:
+  runtime: arraypull_fused_lm
+  warmup_fits: 1
+  measured_fits: 1
+  capture_range: arraypull_lm_steady_state
+
+lm:
+  initial_damping: 1.0e-3
+  acceptance_threshold: 1.0e-4
+  max_step_norm: 10.0
+  gradient_tol: 1.0e-7
+  step_tol: 1.0e-7
+  cost_tol: 1.0e-10
+  max_abs_parameter: 1.0e4
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  rank_tolerance: 1.0e-6
+  jitter_attempts: 3
+  record_history: false
+  compute_matrix_diagnostics: false
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null
