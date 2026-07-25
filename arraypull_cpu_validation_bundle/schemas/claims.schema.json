@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arraypull.local/schemas/claims.schema.json",
+  "title": "CurvSift claim ledger",
+  "type": "object",
+  "required": ["profile", "claims", "rule"],
+  "properties": {
+    "profile": {"type": "string"},
+    "rule": {"type": "string"},
+    "claims": {
+      "type": "object",
+      "required": [
+        "C1_correctness_and_AD_semantics",
+        "C2_fused_EML_CPU_gain",
+        "C3_reusable_pullback_CPU_gain",
+        "C4_one_line_ArrayPull_backend_CPU_gain",
+        "C5_advantage_over_TorchInductor_CPU",
+        "C6_GPU_performance_or_scalability",
+        "C7_PyTorch_upstream_readiness"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"]
+      }
+    }
+  }
+}

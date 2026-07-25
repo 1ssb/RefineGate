@@ -1,0 +1,507 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.72in,columnsep=0.24in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{balance}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Pullback: Protocol-Native Automatic Differentiation for NumPy with Matrix-Free Gauss--Newton Optimization},
+  pdfauthor={Subhransu S. Bhattacharjee}
+}
+
+\definecolor{pullblue}{RGB}{31,79,121}
+\definecolor{pullgray}{RGB}{246,248,250}
+\definecolor{codegray}{RGB}{50,55,61}
+
+\lstdefinestyle{pullback}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\color{codegray},
+  backgroundcolor=\color{pullgray},
+  frame=single,
+  rulecolor=\color{black!14},
+  framesep=4pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  aboveskip=5pt,
+  belowskip=5pt
+}
+
+\setlist[itemize]{leftmargin=*,nosep}
+\setlist[enumerate]{leftmargin=*,nosep}
+\setlength{\parskip}{0.15em}
+\setlength{\columnsep}{0.24in}
+\renewcommand{\arraystretch}{1.08}
+
+\newcommand{\system}{\textsc{Pullback}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\J}{\mathbf{J}}
+\newcommand{\vjp}{\operatorname{vjp}}
+\newcommand{\jvp}{\operatorname{jvp}}
+\newcommand{\emlop}{\operatorname{eml}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\input{results.tex}
+
+\title{\vspace{-1.6em}
+  {\color{pullblue}\textbf{Pullback}}\\[-0.15em]
+  \Large Protocol-Native Automatic Differentiation for NumPy\\[-0.05em]
+  \large with Matrix-Free Gauss--Newton Optimization
+}
+\author{\textbf{Subhransu S. Bhattacharjee}}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{center}
+\itshape Differentiate NumPy. Keep the solver.
+\end{center}
+\vspace{0.3em}
+
+\begin{abstract}
+Scientific software often already has a numerical language---NumPy---and a
+solver ecosystem---SciPy and matrix-free Krylov methods. Requiring the model to
+be rewritten inside a new tensor framework raises the cost of adopting automatic
+differentiation (AD). We present \system, a compact NumPy-dependent backend that
+adds forward and reverse differentiation to a supported subset of ordinary
+NumPy code through NumPy's official dispatch protocols. Its fundamental API is
+not a neural-network layer but a pair of linear maps: a Jacobian--vector product
+(JVP) and a reusable vector--Jacobian product (VJP, or pullback). Their
+composition produces exact matrix-free Gauss--Newton products
+$\J^{\mathsf T}\J v$, which drive a damped least-squares solver using conjugate
+gradients without materializing a Jacobian. Internally, activity pruning,
+custom fused derivative rules, pullback reuse, iterative tape traversal, stable
+transcendental kernels, and selective rematerialization reduce graph size and
+repeated work. A fused Exp-Minus-Log (EML) primitive serves as a concrete fusion
+case study while literal EML expressions remain available for symbolic
+verification. On a single CPU thread, \system passes \CombinedPassed/\CombinedTotal
+deterministic checks. In paired microbenchmarks, fused EML is
+\FusedSpeedupMedian$\times$ faster, reusable pullbacks are
+\PullbackSpeedupMedian$\times$ faster than retracing, and a matrix-free
+Gauss--Newton product is \GNSpeedupMedian$\times$ faster than constructing the
+dense Jacobian for the tested $\GNResiduals\!\times\!\GNParameters$ problem.
+The result is a research prototype for differentiating existing numerical
+programs while preserving their solver-facing structure.
+\end{abstract}
+
+\section{The proposition: AD at the array boundary}
+Automatic differentiation evaluates derivatives of a program by applying the
+chain rule to its executed elementary operations, rather than by finite
+differencing or manipulating a symbolic expression~\cite{wengert1964,baydin2018}.
+Modern systems expose this machinery through function transforms such as
+\code{grad}, \code{jvp}, and \code{vjp}. Yet adoption in scientific code is
+frequently constrained by the boundary between the user's existing array
+program and the differentiable runtime.
+
+\system's design proposition is deliberately narrow:
+\begin{quote}
+\small A supported NumPy function should remain ordinary NumPy code. The user
+selects differentiation at the call boundary, and existing numerical solvers
+consume the resulting derivative products.
+\end{quote}
+
+For a scalar objective, the only AD-specific program line can be the transform:
+\begin{lstlisting}[style=pullback]
+import numpy as np
+import pullback as pb
+
+def objective(x):
+    return np.mean(np.sin(x) * np.exp(-x*x)
+                   + np.log1p(x*x))
+
+gradient = pb.grad(objective)
+\end{lstlisting}
+The function body is unchanged. This is possible because NumPy's
+\code{\_\_array\_ufunc\_\_} and \code{\_\_array\_function\_\_} protocols allow an
+array-like argument to override universal and high-level NumPy operations,
+respectively~\cite{nep13,nep18}. The prototype currently covers
+\NumPyUfuncs{} ufuncs and \NumPyFunctions{} high-level functions. Unsupported
+operations fail explicitly rather than silently discarding derivative state.
+
+At a solver boundary, the same principle becomes one adapter:
+\begin{lstlisting}[style=pullback]
+result = scipy.optimize.minimize(
+    pb.scipy_value_and_grad(objective), x0,
+    jac=True, method="BFGS")
+\end{lstlisting}
+This is not a claim of universal zero-rewrite AD: mutation, arbitrary Python
+control effects, unsupported NumPy calls, sparse types, and foreign kernels need
+additional rules. It is a concrete interoperability target for dense,
+real-valued array programs.
+
+\section{The fundamental object is a linear map}
+Let $f:\R^n\rightarrow\R^m$ be differentiable at $x$. Its derivative is the
+linear map $Df(x)$, represented in coordinates by the Jacobian $\J(x)$. AD is
+most useful when this map is \emph{applied}, not necessarily materialized.
+
+\paragraph{Forward mode.}
+Given a tangent $v\in\R^n$, the JVP is
+\begin{equation}
+  \jvp(f,x,v)=\bigl(f(x),\,\J(x)v\bigr).
+  \label{eq:jvp}
+\end{equation}
+\system propagates a dual value $(x,\dot x)$ through NumPy operations, applying
+local tangent rules. Forward mode is attractive when the number of input
+directions is small.
+
+\paragraph{Reverse mode.}
+Given a cotangent $w\in\R^m$, the VJP applies the transpose map:
+\begin{equation}
+  \vjp(f,x)=\bigl(f(x),\,w\mapsto\J(x)^{\mathsf T}w\bigr).
+  \label{eq:vjp}
+\end{equation}
+The returned function is the \emph{pullback}. For a scalar objective
+$\phi:\R^n\rightarrow\R$, $\nabla\phi(x)$ is the pullback of the scalar seed
+$1$. Reverse mode is therefore a special case of a reusable linearization, not
+a synonym for neural-network backpropagation.
+
+The transpose identity
+\begin{equation}
+  \langle w,\J v\rangle=\langle \J^{\mathsf T}w,v\rangle
+  \label{eq:transpose}
+\end{equation}
+provides a strong mode-independent test. Across 128 random cases, the largest
+observed discrepancy was \TransposeMaxError.
+
+\paragraph{Dense Jacobians are derived conveniences.}
+\code{jacfwd} applies Eq.~\eqref{eq:jvp} to basis directions; \code{jacrev}
+applies Eq.~\eqref{eq:vjp} to basis cotangents. This makes the product
+interfaces primary and dense Jacobians secondary. The same viewpoint underlies
+matrix-free Hessian and Jacobian products in numerical optimization
+\cite{pearlmutter1994} and composable AD systems~\cite{jaxcookbook}.
+
+\section{A small reverse backend}
+A reverse-mode \code{Tensor} stores four essential pieces: its primal array, an
+adjoint buffer, active parents, and a local pullback closure. The forward
+execution constructs a dynamic directed acyclic graph. Reverse execution uses
+an iterative topological traversal, seeds the output cotangent, and accumulates
+parent adjoints. Iteration rather than recursive graph traversal allows a tested
+\DeepTapeSteps-step tape with \DeepTapeNodes{} active nodes; its gradient error
+was \DeepTapeError.
+
+The implementation applies several established AD principles systematically.
+
+\paragraph{Activity pruning.}
+Only arguments marked as requiring derivatives become graph parents. Constants
+participate in primal computation but do not lengthen the active reverse tape.
+This matters in scientific expressions, where parameter arrays are mixed with
+large fixed grids and coefficients.
+
+\paragraph{Local rules reverse broadcasting.}
+An operation may broadcast an input over leading or singleton dimensions. Its
+pullback sums the output cotangent back to the original shape. Reduction,
+reshape, transpose, indexing, concatenation, stacking, selection, clipping, dot,
+and matrix multiplication have explicit shape-aware rules.
+
+\paragraph{Stable primal and derivative kernels.}
+Logistic, softplus, \code{logaddexp}, \code{log1p}, \code{expm1}, and hyperbolic
+functions use numerically stable formulas instead of algebraically naive
+compositions. A derivative rule is only useful where the primal computation is
+itself meaningful.
+
+\paragraph{Extensible primitives.}
+An external NumPy ufunc can be registered with both a JVP and a VJP. This
+establishes one custom primitive shared by forward mode, reverse mode, and
+matrix-free operators. Compiler systems such as Enzyme differentiate optimized
+intermediate representation~\cite{enzyme2020}; \system instead operates at the
+Python array protocol boundary. These approaches are complementary rather than
+competing definitions of AD.
+
+\paragraph{Reusable pullbacks.}
+A call to \code{vjp} traces once and retains the linearization. Applying 64
+different cotangents to one elementwise function produced a median
+\PullbackSpeedupMedian$\times$ speedup over retracing for every cotangent
+(range \PullbackSpeedupMin--\PullbackSpeedupMax$\times$). This is preparation
+amortization in its simplest form, a concern also emphasized by recent
+cross-backend interface work~\cite{dalle2026}.
+
+\paragraph{Selective rematerialization.}
+\code{checkpoint(f)} stores the active inputs and recomputes $f$ during the
+reverse pass instead of retaining its internal graph. Checkpointing is a
+classical time--memory trade-off; optimal schedules for long sequential
+computations are studied by Revolve~\cite{revolve2000}. In our block benchmark,
+retained nodes fell from \CheckpointDirectNodes{} to \CheckpointRetainedNodes{}
+(\CheckpointNodeReduction) with zero measured gradient discrepancy. This
+prototype provides selective blocks, not an optimal global scheduler.
+
+\section{Matrix-free least squares}
+Consider nonlinear least squares
+\begin{equation}
+  F(x)=\tfrac12\lVert r(x)\rVert_2^2,
+  \qquad r:\R^n\rightarrow\R^m.
+\end{equation}
+Writing $\J=Dr(x)$ gives
+\begin{equation}
+  \nabla F(x)=\J^{\mathsf T}r(x).
+\end{equation}
+A damped Gauss--Newton or Levenberg--Marquardt step approximately solves
+\begin{equation}
+  (\J^{\mathsf T}\J+\lambda I)s=-\J^{\mathsf T}r.
+  \label{eq:lm}
+\end{equation}
+The key is that conjugate gradients does not need the entries of the matrix in
+Eq.~\eqref{eq:lm}; it needs only a matrix--vector product. \system computes
+\begin{equation}
+ v\xmapsto{\text{JVP}}\J v
+ \xmapsto{\text{retained pullback}}\J^{\mathsf T}\J v,
+ \label{eq:gn}
+\end{equation}
+then adds $\lambda v$. No Jacobian or normal matrix is allocated. SciPy's
+\code{LinearOperator} formalizes this same matrix-free contract for iterative
+solvers~\cite{scipylinearoperator}.
+
+The included solver uses conjugate gradients for Eq.~\eqref{eq:lm}. It evaluates
+an actual-to-predicted reduction ratio
+\begin{equation}
+  \rho=\frac{F(x)-F(x+s)}{m(0)-m(s)}
+\end{equation}
+to accept a step and adapt $\lambda$, giving the damping a trust-region
+interpretation consistent with standard nonlinear least-squares practice
+\cite{more1978,nocedal2006}. The implementation is intentionally compact: it is
+not a replacement for the full bounds, robust losses, sparse factorizations,
+and termination machinery in mature solvers.
+
+On 32 generated, noise-free exponential-offset fitting problems, all cases met
+the acceptance criteria. The maximum parameter error was
+\CurveParameterError, maximum final cost was \CurveFitCost, and the median was
+\CurveMedianIterations{} iterations. Sixteen SciPy BFGS integrations passed
+with maximum solution error \SciPyMaxError.
+
+\section{EML as a fusion case study}
+The uploaded project's motivating primitive was Odrzywo{\l}ek's
+Exp-Minus-Log operator~\cite{odrzywolek2026}
+\begin{equation}
+  z=\emlop(x,y)=e^x-\log y,
+  \qquad y>0.
+\end{equation}
+Its direct pullback is
+\begin{equation}
+  \bar x\mathrel{+}=\bar z e^x,
+  \qquad
+  \bar y\mathrel{+}=-\bar z/y.
+  \label{eq:emlvjp}
+\end{equation}
+Treating Eq.~\eqref{eq:emlvjp} as one registered primitive avoids retaining the
+intermediate exp, log, negation, and addition nodes. One call uses
+\FusedSingleNodes{} active nodes rather than \DecomposedSingleNodes{}. A
+64-level chain uses \FusedChainNodes{} rather than \DecomposedChainNodes{}
+nodes, a \FusedNodeReduction{} reduction, and ran
+\FusedSpeedupMedian$\times$ faster in the paired benchmark (range
+\FusedSpeedupMin--\FusedSpeedupMax$\times$).
+
+Fusion is distinct from symbolic expressibility. The mathematical construction
+can be checked literally; for example,
+\begin{equation}
+ \log x=\emlop\!\left(1,
+   \emlop\!\left(\emlop(1,x),1\right)\right).
+\end{equation}
+\system retains such pure EML trees for verification while using stable direct
+kernels for numerical execution. This separation corrects a common category
+error: an expression language may have a minimal generating set without that
+set being the best low-level evaluation schedule for every function.
+
+\section{Evaluation}
+All reported values are generated from a machine-readable JSON artifact and
+injected into this manuscript as LaTeX macros. Tests used seed 2026 on Python
+\PythonVersion{}, NumPy \NumPyVersion{}, and one OpenBLAS/OMP thread on an
+\ProcessorName. Timing rows report the minimum, median, and maximum over
+\BenchRepeats{} independent benchmark executions; paired order alternates to
+reduce systematic warm-cache bias.
+
+\begin{table}[t]
+\centering
+\caption{Deterministic correctness checks. Errors are the largest relevant
+reported discrepancies; a dash indicates a heterogeneous suite.}
+\label{tab:correctness}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Suite & Pass & Maximum error \\
+\midrule
+Fundamental AD/protocols & \FundamentalPassed/\FundamentalTotal & \ReverseMaxError \\
+Robustness/edge cases & \RobustnessPassed/\RobustnessTotal & --- \\
+Forward mode/optimization & \OptimizationPassed/\OptimizationTotal & \ForwardMaxError \\
+\midrule
+Combined & \CombinedPassed/\CombinedTotal & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matrix-free operator matched the dense $\J^{\mathsf T}\J v$ result to
+\GNMaxError. For a $\GNResiduals\times\GNParameters$ Jacobian, the dense route
+constructs \GNDenseElements{} scalar entries; the matrix-free route's largest
+intermediate vector contains \GNVectorElements{} scalars. For the same product,
+the median measured speedup was \GNSpeedupMedian$\times$ (range
+\GNSpeedupMin--\GNSpeedupMax$\times$).
+
+\begin{table}[t]
+\centering
+\caption{Internal mechanisms and measured effect. Speedups are local Python/CPU
+microbenchmarks, not universal performance claims.}
+\label{tab:mechanisms}
+\small
+\begin{tabular}{@{}p{0.26\columnwidth}p{0.47\columnwidth}r@{}}
+\toprule
+Mechanism & Structural effect & Median \\
+\midrule
+Fused EML & \FusedChainNodes{} vs. \DecomposedChainNodes{} nodes & \FusedSpeedupMedian$\times$ \\
+Retained VJP & one trace, 64 cotangents & \PullbackSpeedupMedian$\times$ \\
+Matrix-free GN & vector products, no dense $\J$ & \GNSpeedupMedian$\times$ \\
+Checkpoint & \CheckpointNodeReduction{} fewer retained nodes & exact grad. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The timings primarily expose eliminated Python graph construction. They do not
+establish superiority over compiled AD systems, and the crossover changes with
+problem dimensions, operator mix, memory hierarchy, and backend. The scientific
+claim is structural: JVPs, reusable VJPs, and matrix-free solvers avoid objects
+that need not exist.
+
+\section{Relation to existing systems}
+The ideas assembled here are established individually. Wengert lists and later
+reverse accumulation form the historical core of AD~\cite{wengert1964,baydin2018}.
+JAX demonstrates composable JVP/VJP transforms, custom derivative rules, and
+rematerialization~\cite{jaxcookbook}. Enzyme differentiates optimized LLVM IR
+across source languages~\cite{enzyme2020}. DifferentiationInterface.jl provides
+a common frontend over many Julia AD backends and explicitly amortizes
+preparation~\cite{dalle2026}. NumPy's dispatch protocols permit alternative
+array semantics inside the standard namespace~\cite{nep13,nep18}.
+
+\system's contribution is an integration profile and evaluated prototype:
+official NumPy protocol dispatch, both derivative directions, custom fused
+rules, retained pullbacks, rematerialization, SciPy adapters, and a matrix-free
+Gauss--Newton path in one dependency-light backend. We make no ``first AD'' or
+``first matrix-free optimization'' claim. The ground being tested is whether
+these principles can make a small scientific array backend easy to adopt
+without turning it into a neural-network framework or a new numerical dialect.
+
+\section{Limitations and next steps}
+The current prototype is first-order, real-valued, dense, CPU-only, and supports
+a bounded NumPy surface. It does not yet provide nested higher-order transforms,
+complex differentiation, sparse tangents, mutation tracing, vectorized mapping,
+compilation, distributed execution, or GPU kernels. Python operator overloading
+also carries per-node overhead. Checkpoint placement is manual, and the
+least-squares solver is unconstrained.
+
+The architecture suggests a systematic roadmap: broaden NumPy and Array API
+coverage; add structured containers and complex rules; expose sparsity-aware
+JVPs; compose higher-order transforms; build automatic rematerialization
+schedules; and let compiled or foreign kernels register paired JVP/VJP rules.
+The stable abstraction across these changes is the linear operator presented to
+the solver.
+
+\section{Conclusion}
+\system reframes a small autodiff engine around three practical decisions:
+differentiate supported NumPy code at the array boundary, make JVPs and reusable
+pullbacks the primary interface, and carry derivative products directly into
+matrix-free numerical optimization. This keeps the model readable, the solver
+familiar, and the Jacobian optional. The prototype's fused EML rule,
+rematerialized blocks, and Gauss--Newton solver show how local derivative rules
+become system-level improvements when the architecture is organized around
+linear maps rather than around a specific model class.
+
+\section*{Reproducibility}
+The paper numbers are regenerated with:
+\begin{lstlisting}[style=pullback]
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+PYTHONPATH=. python -m tests.paper_benchmark \
+  --repeats 7 --output paper/results.json
+python paper/generate_results_tex.py
+\end{lstlisting}
+The package imports as \code{pullback}; the compatibility namespace
+\code{eml\_autograd} is retained. The NumPy-only core is MIT licensed; SciPy is
+an optional integration dependency.
+
+\balance
+\begin{thebibliography}{10}
+\small
+
+\bibitem{wengert1964}
+R.~E. Wengert.
+\newblock A simple automatic derivative evaluation program.
+\newblock \emph{Communications of the ACM}, 7(8):463--464, 1964.
+
+\bibitem{baydin2018}
+A.~G. Baydin, B.~A. Pearlmutter, A.~A. Radul, and J.~M. Siskind.
+\newblock Automatic differentiation in machine learning: a survey.
+\newblock \emph{Journal of Machine Learning Research}, 18(153):1--43, 2018.
+
+\bibitem{pearlmutter1994}
+B.~A. Pearlmutter.
+\newblock Fast exact multiplication by the Hessian.
+\newblock \emph{Neural Computation}, 6(1):147--160, 1994.
+
+\bibitem{nep13}
+N.~H. van der Walt et al.
+\newblock NEP 13: A mechanism for overriding ufuncs.
+\newblock NumPy Enhancement Proposal, 2015.
+
+\bibitem{nep18}
+S.~Hoyer et al.
+\newblock NEP 18: A dispatch mechanism for NumPy's high-level array functions.
+\newblock NumPy Enhancement Proposal, 2018.
+
+\bibitem{jaxcookbook}
+JAX authors.
+\newblock The Autodiff Cookbook.
+\newblock JAX documentation, accessed July 2026.
+
+\bibitem{enzyme2020}
+W.~S. Moses and V.~Churavy.
+\newblock Instead of rewriting foreign code for machine learning, automatically
+synthesize fast gradients.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem{dalle2026}
+G.~Dalle and A.~Hill.
+\newblock A common interface for automatic differentiation.
+\newblock \emph{Journal of Machine Learning Research}, 27(25):1--13, 2026.
+
+\bibitem{revolve2000}
+A.~Griewank and A.~Walther.
+\newblock Algorithm 799: Revolve: an implementation of checkpointing for the
+reverse or adjoint mode of computational differentiation.
+\newblock \emph{ACM Transactions on Mathematical Software}, 26(1):19--45, 2000.
+
+\bibitem{scipylinearoperator}
+SciPy developers.
+\newblock \code{scipy.sparse.linalg.LinearOperator} documentation.
+\newblock SciPy 1.18 documentation, 2026.
+
+\bibitem{more1978}
+J.~J. Mor\'e.
+\newblock The Levenberg--Marquardt algorithm: implementation and theory.
+\newblock In \emph{Numerical Analysis}, Lecture Notes in Mathematics 630,
+pages 105--116. Springer, 1978.
+
+\bibitem{nocedal2006}
+J.~Nocedal and S.~J. Wright.
+\newblock \emph{Numerical Optimization}.
+\newblock Springer, second edition, 2006.
+
+\bibitem{odrzywolek2026}
+A.~Odrzywo{\l}ek.
+\newblock All elementary functions from a single binary operator.
+\newblock arXiv:2603.21852, 2026.
+
+\end{thebibliography}
+
+\end{document}

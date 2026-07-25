@@ -1,0 +1,13 @@
+defaults:
+  - live_search
+  - _self_
+
+search:
+  quick: true
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

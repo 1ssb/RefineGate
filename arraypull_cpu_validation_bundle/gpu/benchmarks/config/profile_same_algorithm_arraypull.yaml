@@ -1,0 +1,6 @@
+defaults:
+  - profile_same_algorithm_lm
+  - _self_
+
+profile:
+  runtime: arraypull_fused_lm

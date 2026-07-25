@@ -1,0 +1,77 @@
+schema_version: 1
+study_id: curvsift_pysr_transfer_v1
+frozen: true
+
+software:
+  pysr_python_version: "1.5.10"
+  objective_interface: loss_function
+  objective_protocol_version: curvsift-pysr-objective-v1
+
+arms:
+  - id: pysr_native
+    scorer: pysr_native_l2
+  - id: pysr_xla_curvsift
+    scorer: matched_xla_gauss_newton_lookahead
+  - id: pysr_arraypull_curvsift
+    scorer: arraypull_gauss_newton_lookahead
+
+paired_seeds: [1729, 3253, 4787, 6211, 7907, 9431, 11003, 12763, 14387, 16127]
+arm_order:
+  method: deterministic_shuffle_per_task_seed
+  seed_xor: 12648430
+
+data:
+  train_samples: 256
+  validation_samples: 512
+  extrapolation_samples: 512
+
+primary_budget:
+  deployment_mode: cold_fresh_process
+  wall_clock_seconds: 300
+  compilation_and_bridge_startup_included: true
+  process_start_to_serialized_audit: true
+
+pysr:
+  niterations: 1000000
+  populations: 8
+  population_size: 50
+  ncycles_per_iteration: 100
+  parallelism: serial
+  deterministic: true
+  progress: false
+  verbosity: 0
+  update: false
+  warm_start: false
+  batching: false
+  precision: 32
+  optimizer_algorithm: BFGS
+  optimizer_iterations: 8
+  optimizer_nrestarts: 2
+  should_optimize_constants: true
+  optimize_probability: 0.14
+
+completion:
+  minimum_fraction: 0.95
+  paired_runs_required_per_task: 10
+  incomplete_pairs_excluded_from_primary_pairwise_estimates: true
+
+primary_endpoints:
+  - verified_exact_recovery_by_budget
+  - literal_time_to_verified_equation_seconds
+  - candidates_generated_before_recovery
+  - full_refinements_before_recovery
+  - validation_relative_rmse
+  - extrapolation_relative_rmse
+  - expression_complexity
+  - invalid_candidate_fraction
+  - fp64_fallback_fraction
+
+success_gate:
+  exact_recovery_absolute_gain: 0.10
+  median_time_reduction: 0.30
+  full_refinement_reduction_at_matched_recovery: 0.30
+  minimum_benchmark_groups_with_gain: 2
+  paired_confidence_level: 0.95
+  forbid_material_complexity_regression: true
+  forbid_validation_regression: true
+  forbid_extrapolation_regression: true

@@ -1,0 +1,38 @@
+schema_version: 1
+study_id: curvsift_pysr_transfer_v1
+frozen: true
+
+search:
+  primary_precision_bits: 32
+  fallback_precision_bits: 64
+  accepted_decisions: [SAFE_FP32, PROMOTE_TO_FP64]
+  rejected_decision: REJECT_WITH_REASON
+  damping: 0.001
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  max_step_norm: 10.0
+  max_abs_parameter: 10000.0
+
+detector:
+  dynamic_range_limit: 1.0e+12
+  minimum_absolute_divisor: 1.0e-7
+  minimum_relative_divisor: 1.0e-7
+  minimum_log_argument: 1.0e-7
+  maximum_fp32_exp_argument: 40.0
+  normal_condition_limit: 1.0e+7
+  rank_relative_tolerance: 1.0e-6
+  normal_psd_relative_tolerance: 2.0e-5
+  value_cancellation_limit: 1.0e+5
+  derivative_cancellation_limit: 1.0e+5
+  perturbation_relative_step: 1.0e-4
+  perturbation_sensitivity_limit: 1.0e+5
+  signal_floor: 1.0e-30
+
+containment_gate:
+  maximum_missed_unstable_cases: 0
+  maximum_stable_rejection_fraction: 0.05
+  minimum_accepted_plus_fallback_agreement: 0.999
+  minimum_top_decile_overlap_per_central_bank: 0.99
+  minimum_kendall_tau_per_central_bank: 0.99
+  maximum_fp64_fallback_fraction: 0.10
+  maximum_scorer_overhead_fraction: 0.20

@@ -1,0 +1,16 @@
+defaults:
+  - same_algorithm_lm
+  - _self_
+
+experiment:
+  quick: false
+  measure_repeats: 3
+
+grid:
+  programs: [2048]
+  samples: [512]
+  parameter_slots: [1]
+  noise: [0.0]
+  seeds: 10
+  step_budgets: [12]
+  families: [parameter_left]

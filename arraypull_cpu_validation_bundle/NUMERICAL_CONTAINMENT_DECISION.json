@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "decision": "STOP",
+  "gate_passed": false,
+  "result_bearing": true,
+  "measured_at": "2026-07-26",
+  "scope": {
+    "backend": "ArrayPull fused FP32 scorer with analytical FP64 fallback",
+    "device": "NVIDIA GeForce RTX 4090",
+    "runner": "gpu/benchmarks/numerical_containment.py",
+    "central_bank_config": "gpu/benchmarks/config/heterogeneous_correctness.yaml",
+    "central_bank_config_sha256": "4508153b8fef2c5ab9e20fc587d149ec3e77a6ecc5e9351a450ff2b830b4c019",
+    "local_raw_evidence": "results/numerical_containment/20260726-transfer-v1-clean.json",
+    "bank_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "programs_per_bank": 2048,
+    "samples_per_bank": 257,
+    "baseline": "uncontained fused Gauss-Newton lookahead",
+    "treatment": "precision-contained Gauss-Newton lookahead",
+    "reference": "analytical FP64 Gauss-Newton lookahead",
+    "timing": {
+      "warmups_per_bank": 3,
+      "baseline_repeats_per_bank": 11,
+      "contained_repeats_per_bank": 3,
+      "arm_order": "deterministically randomized within each bank"
+    }
+  },
+  "gate": {
+    "retained_unstable_cases": {
+      "threshold": 0,
+      "comparison": "missed_cases_at_most",
+      "observed": 0,
+      "passed": true
+    },
+    "stable_rejection_fraction": {
+      "threshold": 0.05,
+      "comparison": "at_most",
+      "observed_maximum": 0.004154302670623145,
+      "passed": true
+    },
+    "accepted_plus_fallback_agreement": {
+      "threshold": 0.999,
+      "comparison": "at_least",
+      "observed_minimum": 1.0,
+      "passed": true
+    },
+    "top_decile_overlap": {
+      "threshold": 0.99,
+      "comparison": "at_least_on_every_central_bank",
+      "observed_minimum": 1.0,
+      "passed": true
+    },
+    "kendall_tau": {
+      "threshold": 0.99,
+      "comparison": "at_least_on_every_central_bank",
+      "observed_minimum": 0.9985179808852946,
+      "passed": true
+    },
+    "fp64_fallback_fraction": {
+      "threshold": 0.1,
+      "comparison": "at_most",
+      "definition": "fraction with any initial or trial FP64 attempt, including failed attempts",
+      "observed_maximum": 0.17578125,
+      "passed": false
+    },
+    "scorer_overhead_fraction": {
+      "threshold": 0.2,
+      "comparison": "at_most",
+      "observed_maximum": 1081.2490347035596,
+      "passed": false
+    }
+  },
+  "central_bank_rows": [
+    {
+      "bank_seed": 0,
+      "effective_seed": 20260729,
+      "baseline_gn_median_seconds": 0.001384972594678402,
+      "contained_gn_median_seconds": 1.437027495354414,
+      "scorer_overhead_fraction": 1036.585509544396,
+      "fp64_fallback_fraction": 0.17041015625,
+      "fp64_attempted_candidates": 349,
+      "stable_rejection_fraction": 0.0023894862604540022,
+      "accepted_plus_fallback_agreement": 1.0,
+      "top_decile_overlap": 1.0,
+      "kendall_tau": 0.9997283917057118
+    },
+    {
+      "bank_seed": 1,
+      "effective_seed": 20260730,
+      "baseline_gn_median_seconds": 0.0013780035078525543,
+      "contained_gn_median_seconds": 1.4629128547385335,
+      "scorer_overhead_fraction": 1060.6176565604683,
+      "fp64_fallback_fraction": 0.17138671875,
+      "fp64_attempted_candidates": 351,
+      "stable_rejection_fraction": 0.004149377593360996,
+      "accepted_plus_fallback_agreement": 1.0,
+      "top_decile_overlap": 1.0,
+      "kendall_tau": 0.9985179808852946
+    },
+    {
+      "bank_seed": 2,
+      "effective_seed": 20260731,
+      "baseline_gn_median_seconds": 0.0013841241598129272,
+      "contained_gn_median_seconds": 1.4056124640628695,
+      "scorer_overhead_fraction": 1014.5248386480347,
+      "fp64_fallback_fraction": 0.16259765625,
+      "fp64_attempted_candidates": 333,
+      "stable_rejection_fraction": 0.004154302670623145,
+      "accepted_plus_fallback_agreement": 1.0,
+      "top_decile_overlap": 1.0,
+      "kendall_tau": 0.9998522788272712
+    },
+    {
+      "bank_seed": 3,
+      "effective_seed": 20260732,
+      "baseline_gn_median_seconds": 0.0013832226395606995,
+      "contained_gn_median_seconds": 1.4422649182379246,
+      "scorer_overhead_fraction": 1041.6845809117008,
+      "fp64_fallback_fraction": 0.17041015625,
+      "fp64_attempted_candidates": 349,
+      "stable_rejection_fraction": 0.0018018018018018018,
+      "accepted_plus_fallback_agreement": 1.0,
+      "top_decile_overlap": 1.0,
+      "kendall_tau": 0.9997753789295258
+    },
+    {
+      "bank_seed": 4,
+      "effective_seed": 20260733,
+      "baseline_gn_median_seconds": 0.001383771188557148,
+      "contained_gn_median_seconds": 1.4975850330665708,
+      "scorer_overhead_fraction": 1081.2490347035596,
+      "fp64_fallback_fraction": 0.17578125,
+      "fp64_attempted_candidates": 360,
+      "stable_rejection_fraction": 0.0017931858936043037,
+      "accepted_plus_fallback_agreement": 1.0,
+      "top_decile_overlap": 1.0,
+      "kendall_tau": 0.9998673475557316
+    }
+  ],
+  "retained_unstable_corpus": [
+    {
+      "bank_seed": 0,
+      "program_index": 1021,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 1,
+      "program_index": 25,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 1,
+      "program_index": 254,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 1,
+      "program_index": 1213,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 1,
+      "program_index": 1278,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 1,
+      "program_index": 1458,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 3,
+      "program_index": 1214,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 4,
+      "program_index": 520,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 4,
+      "program_index": 993,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 4,
+      "program_index": 1001,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 4,
+      "program_index": 1279,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    },
+    {
+      "bank_seed": 4,
+      "program_index": 1751,
+      "decision": "PROMOTE_TO_FP64",
+      "successful_fp64_fallback": true
+    }
+  ],
+  "interpretation": "Containment repaired the retained numerical failures and restored central-bank ranking agreement, but it did so with too many FP64 fallbacks and roughly three orders of magnitude too much incremental scorer overhead. The predeclared gate therefore fails and no large equal-work or PySR transfer experiment is authorized.",
+  "authorized_claims": [
+    "The deterministic detector caught all twelve retained unstable expressions.",
+    "Accepted FP32 plus successful FP64 fallback matched the analytical FP64 reference on the measured accepted rows.",
+    "Contained and FP64-reference rankings cleared the top-decile and Kendall thresholds on all five measured central banks."
+  ],
+  "prohibited_claims": [
+    "Numerical containment is production-ready.",
+    "The contained scorer clears the predeclared fallback or overhead gate.",
+    "CurvSift is authorized for a result-bearing mature-system transfer run."
+  ]
+}

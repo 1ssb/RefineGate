@@ -1,0 +1,38 @@
+schema_version: 1
+study_id: curvsift_pysr_transfer_v1
+frozen: true
+
+grammar:
+  binary_operators: ["+", "-", "*", "/"]
+  unary_operators: ["square", "sin", "cos", "exp", "log"]
+  maxsize: 24
+  maxdepth: 10
+  constraints:
+    "/": [-1, 10]
+    square: 10
+    exp: 8
+    log: 10
+    sin: 10
+    cos: 10
+  nested_constraints:
+    exp: {exp: 0, log: 0}
+    log: {exp: 0, log: 1}
+    sin: {sin: 1, cos: 1}
+    cos: {sin: 1, cos: 1}
+
+complexity:
+  metric: pysr_additive_node_complexity
+  complexity_of_constants: 1
+  complexity_of_variables: 1
+  complexity_of_operators:
+    "+": 1
+    "-": 1
+    "*": 1
+    "/": 2
+    square: 1
+    sin: 2
+    cos: 2
+    exp: 3
+    log: 3
+  parsimony: 0.0
+  model_selection: accuracy

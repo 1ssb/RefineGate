@@ -1,0 +1,14 @@
+# Direct GPU/search dependencies. PyTorch is installed separately because its
+# wheel index and CUDA version are part of the tested platform contract.
+hydra-core==1.3.2
+jax==0.6.2
+jaxlib==0.6.2
+numpy==2.2.6
+omegaconf==2.3.0
+packaging==26.2
+psutil==7.0.0
+pytest==9.1.1
+PyYAML==6.0.3
+scipy==1.15.3
+sympy==1.14.0
+triton==3.6.0

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decision": "NOT_RUN_PHASE1_STOP",
+  "gate_passed": false,
+  "result_bearing": false,
+  "measured_at": "2026-07-26",
+  "timing_core_ready": true,
+  "live_executor_ready": false,
+  "result_bearing_runs": 0,
+  "paired_seeds_per_problem": 0,
+  "deployment_modes_measured": [],
+  "requirements_implemented": [
+    "supervisor API starts its clock before invoking a process-launch or service-request callable",
+    "time_to_candidate and time_to_verified_equation are distinct",
+    "cold fresh process, persistent-cache new process, and warm service modes cannot be mixed",
+    "all ten decision-critical worker phases are named",
+    "supervisor launch, worker, and verified-response intervals are named",
+    "lineage, recovery binding, recovery audit, and recovered-equation artifacts are content-addressed, semantically replayed, and re-verified before the clock stops",
+    "the five-percent supervisor/worker discrepancy gate is enforceable",
+    "paired plans require at least ten seeds per problem and randomized arm order"
+  ],
+  "gate": {
+    "maximum_supervisor_worker_discrepancy_fraction": {
+      "threshold": 0.05,
+      "observed": null,
+      "passed": false,
+      "status": "not_evaluated"
+    },
+    "unnamed_decision_critical_phases": {
+      "threshold": 0,
+      "observed": null,
+      "passed": false,
+      "status": "not_evaluated_in_a_live_search"
+    },
+    "recovery_reproducible_from_lineage_and_audit": {
+      "required": true,
+      "observed": null,
+      "passed": false,
+      "status": "not_evaluated_in_a_live_search"
+    },
+    "minimum_paired_seeds_per_problem": {
+      "threshold": 10,
+      "observed": 0,
+      "passed": false
+    },
+    "randomized_arm_order": {
+      "required": true,
+      "observed": null,
+      "passed": false,
+      "status": "plan_only"
+    }
+  },
+  "blocking_reason": "The numerical-containment gate failed before Phase 2. In accordance with the frozen sequence, no controlled-host result-bearing run was launched; the repository contains a typed timing core and equal-work validator, not a live subprocess/service executor.",
+  "time_to_equation_language_authorized": false,
+  "authorized_claims": [
+    "The literal timing, semantic replay, and artifact-integrity core is implemented and unit-tested.",
+    "An equal-work four-arm plan can enforce shared refinement counts and randomized paired ordering."
+  ],
+  "prohibited_claims": [
+    "Literal time to equation has been measured.",
+    "Deployment-mode isolation has been validated by a live executor.",
+    "The supervisor/worker discrepancy gate has passed on a live search.",
+    "The controlled host clears the equal-work continuation gate."
+  ]
+}

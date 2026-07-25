@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pullback-ad"
+version = "0.4.0"
+description = "Protocol-native automatic differentiation and matrix-free optimization for NumPy"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+authors = [{name = "Subhransu S. Bhattacharjee"}]
+license = {text = "MIT"}
+keywords = ["automatic differentiation", "NumPy", "scientific computing", "optimization", "VJP", "JVP"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+scipy = ["scipy>=1.10"]
+torch = ["torch>=2.10"]
+all = ["scipy>=1.10", "torch>=2.10"]
+
+[tool.setuptools.packages.find]
+include = ["eml_autograd*", "pullback*"]

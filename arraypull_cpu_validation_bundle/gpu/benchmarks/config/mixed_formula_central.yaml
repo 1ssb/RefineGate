@@ -1,0 +1,20 @@
+defaults:
+  - mixed_formula_refinement
+  - _self_
+
+experiment:
+  quick: false
+  measure_repeats: 3
+  bootstrap_resamples: 4000
+
+grid:
+  fits: [512]
+  samples: [512]
+  noise: [0.0]
+  seeds: 10
+  steps: [16]
+  families: [affine, exponential, rational]
+
+scipy:
+  fits: 16
+  method: lm

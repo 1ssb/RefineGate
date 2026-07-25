@@ -1,0 +1,39 @@
+{
+  "name": "standard",
+  "seeds": [0, 1, 7, 17, 2026],
+  "legacy": {
+    "run_full_problem_bank": true,
+    "run_paper_benchmark": true,
+    "paper_repeats": 3
+  },
+  "numpy": {
+    "directional_cases_per_seed": 64,
+    "vjp_reuse_widths": [32, 256, 4096],
+    "vjp_cotangents": [1, 4, 16, 64],
+    "eml_widths": [1, 16, 256, 4096],
+    "eml_depths": [1, 8, 64, 256],
+    "timing_repeats": 9,
+    "timing_warmups": 3
+  },
+  "torch": {
+    "correctness_depths": [1, 2, 3, 5, 8, 10],
+    "benchmark_depths": [3, 5, 8, 10],
+    "batches": [1, 64, 512],
+    "dtypes": ["float32", "float64"],
+    "threads": [1],
+    "timing_repeats": 9,
+    "timing_warmups": 4,
+    "negative_controls": true,
+    "run_inductor": true,
+    "inductor_max_depth": 5
+  },
+  "optimization": {
+    "dimensions": [5, 20, 64],
+    "repeats": 5,
+    "matrix_free_shapes": [[8, 16], [24, 48], [48, 96]]
+  },
+  "stress": {
+    "random_tree_cases": 128,
+    "random_protocol_cases": 128
+  }
+}

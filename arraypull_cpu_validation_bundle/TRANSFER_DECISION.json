@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "decision": "STOP_BEFORE_RESULT_BEARING_TRANSFER",
+  "gate_passed": false,
+  "result_bearing": false,
+  "measured_at": "2026-07-26",
+  "phase_status": {
+    "numerical_containment": "failed",
+    "literal_time_to_equation": "timing_core_ready_no_live_executor",
+    "equal_work_controlled_host": "contract_and_analysis_only_not_run",
+    "pysr_transfer": "frozen_native_qualified_treatments_unimplemented"
+  },
+  "frozen_transfer_v1": {
+    "pysr_version": "1.5.10",
+    "task_count": 32,
+    "strata": {
+      "polynomial": 8,
+      "rational": 8,
+      "transcendental": 8,
+      "noise_extrapolation_irrelevant": 8
+    },
+    "paired_seed_count": 10,
+    "arms": [
+      "pysr_native",
+      "pysr_xla_curvsift",
+      "pysr_arraypull_curvsift"
+    ],
+    "planned_job_count": 960,
+    "configuration_sha256": "8b0cbcc0798f5bef54f2c8cf8e0447f38fbac55b3ba9526fa91c47f07d0de2ce"
+  },
+  "native_pysr_qualification": {
+    "result_bearing": false,
+    "environment": "curvsift-transfer",
+    "task": "small affine integration smoke test",
+    "niterations": 1,
+    "first_run_provisioning_inclusive_seconds": 64.42871077824384,
+    "hall_of_fame_equations": 3,
+    "best_loss": 0.12330907,
+    "interpretation": "The installed PySR runtime and native adapter execute successfully. This is not one of the frozen transfer runs and supports no comparative claim."
+  },
+  "blocking_failures": [
+    "Numerical containment exceeds the ten-percent FP64 fallback limit.",
+    "Numerical containment exceeds the twenty-percent scorer-overhead limit by roughly three orders of magnitude.",
+    "No live controlled-host run has passed the literal timing gate.",
+    "The literal and equal-work command-line entry points describe or plan protocols; they do not launch isolated deployment modes or execute the four search arms.",
+    "The current PySR objective hook is a checksum-audited protocol shell, not a registered XLA or ArrayPull bridge.",
+    "The defining XLA and ArrayPull objective sources, backend handshake, and nonzero telemetry are not frozen into the transfer configuration.",
+    "The public PySR objective is called for one expression at a time, so it cannot exercise population-batched ArrayPull or XLA without a backend integration.",
+    "The public PySR/Python surface does not expose exact candidate-generation, selection, and full-refinement lifecycle events required by the frozen timing protocol.",
+    "At PySR precision 32, the objective return type is Float32, so a selectively FP64 CurvSift score would be narrowed before ranking unless the backend is patched or all arms use precision 64."
+  ],
+  "bridge_assessment": {
+    "in_search_python_callback_feasible": true,
+    "verified_with_real_pysr_fit": true,
+    "candidate_batching_available": false,
+    "sample_batching_available": true,
+    "exact_required_search_telemetry_available": false,
+    "minimum_semantic_pilot": "serial one-tree-at-a-time PythonCall bridge with mandatory backend handshake and nonzero telemetry",
+    "result_bearing_path": "a thin SymbolicRegression.jl event/batching integration, or a revised all-arm scalar protocol with predeclared telemetry and precision limitations"
+  },
+  "main_track_success_gate_passed": false,
+  "transfer_claim_authorized": false,
+  "paper_position": "The current evidence remains a controlled CurvSift ranking study with an optional warm ArrayPull implementation. It is not yet a mature-system transfer result.",
+  "authorized_claims": [
+    "The PySR task bank, operators, budgets, precision policy, recovery audit, and randomized paired plan are frozen; treatment bridge sources are explicitly absent.",
+    "PySR 1.5.10 and the native adapter execute in the merged qualification environment.",
+    "The runner refuses to treat post-hoc hall-of-fame reranking, dry runs, or unbridged objective hooks as transfer evidence."
+  ],
+  "prohibited_claims": [
+    "CurvSift improves PySR.",
+    "ArrayPull accelerates PySR.",
+    "A result-bearing PySR transfer experiment was run.",
+    "The main-track transfer gate passed."
+  ]
+}

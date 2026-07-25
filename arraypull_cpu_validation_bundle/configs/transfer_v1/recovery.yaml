@@ -1,0 +1,68 @@
+schema_version: 1
+study_id: curvsift_pysr_transfer_v1
+frozen: true
+
+auditor:
+  candidate_source: pysr_public_equations_and_sympy_export
+  coefficient_canonicalization:
+    method: sympy_nsimplify
+    tolerance: 1.0e-6
+    full: true
+  symbolic_equivalence:
+    method: simplify_together_difference
+    required: true
+  high_precision:
+    decimal_digits: 80
+    deterministic_points_per_split: 64
+    maximum_relative_error: 1.0e-12
+    maximum_absolute_error: 1.0e-12
+  validation:
+    maximum_relative_rmse: 1.0e-8
+  extrapolation:
+    maximum_relative_rmse: 1.0e-8
+  finite_predictions_required: true
+
+timestamps:
+  required:
+    - time_to_candidate
+    - time_to_verified_equation
+  clock_scope:
+    - process_or_service_start
+    - candidate_generation
+    - scoring
+    - selection
+    - constant_refinement
+    - mutation_or_propagation
+    - symbolic_conversion
+    - heldout_validation
+    - extrapolation_validation
+    - high_precision_verification
+    - result_serialization
+  maximum_supervisor_worker_discrepancy_fraction: 0.05
+
+lineage:
+  required_fields:
+    - study_id
+    - configuration_sha256
+    - task_id
+    - stratum
+    - paired_seed
+    - randomized_arm_order
+    - arm
+    - deployment_mode
+    - objective_protocol_version
+    - objective_source_sha256
+    - process_started_utc
+    - process_finished_utc
+    - candidate_expression
+    - canonical_expression
+    - expression_complexity
+    - validation_relative_rmse
+    - extrapolation_relative_rmse
+    - high_precision_maximum_error
+    - exact_recovery
+    - artifact_sha256
+
+reporting:
+  unsuccessful_and_rational_groups_remain_visible: true
+  no_result_claims_from_dry_runs_or_incomplete_runs: true
