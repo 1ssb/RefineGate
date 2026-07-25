@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle
+    schedule:
+      interval: weekly
+    groups:
+      python-runtime:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle/gpu
+    schedule:
+      interval: weekly
+    groups:
+      gpu-python:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle/subject
+    schedule:
+      interval: weekly
+    groups:
+      subject-python:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: /arraypull_cpu_validation_bundle/gpu/docker
+    schedule:
+      interval: weekly

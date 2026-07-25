@@ -1,0 +1,68 @@
+defaults:
+  - _self_
+
+experiment:
+  name: same_algorithm_lm
+  seed: 20260725
+  dtype: float32
+  alpha: 0.1
+  target_loss_noiseless: 1.0e-8
+  target_loss_noise_multiplier: 1.0
+  warmup_runs: 2
+  measure_repeats: 3
+  bootstrap_resamples: 4000
+  quick: false
+
+grid:
+  programs: [512, 2048, 8192]
+  samples: [128, 512, 2048]
+  parameter_slots: [1, 2, 4, 8]
+  noise: [0.0, 0.01, 0.05]
+  seeds: 10
+  step_budgets: [1, 2, 4, 8, 12, 16]
+  families:
+    - parameter_left
+    - parameter_right
+
+methods:
+  - arraypull_fused_lm
+  - arraypull_materialized_lm
+  - pytorch_func_lm
+  - jax_jit_lm
+
+lm:
+  initial_damping: 1.0e-3
+  acceptance_threshold: 1.0e-4
+  max_step_norm: 10.0
+  gradient_tol: 1.0e-7
+  step_tol: 1.0e-7
+  cost_tol: 1.0e-10
+  max_abs_parameter: 1.0e4
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  rank_tolerance: 1.0e-6
+  jitter_attempts: 3
+  record_history: false
+  compute_matrix_diagnostics: false
+
+quick:
+  programs: [512, 2048]
+  samples: [128, 512]
+  parameter_slots: [1, 4]
+  noise: [0.0, 0.01]
+  seeds: 3
+  measure_repeats: 1
+  step_budgets: [2, 4, 8, 12]
+  families:
+    - parameter_left
+    - parameter_right
+
+output:
+  directory: gpu/results/paper/same_algorithm_lm
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

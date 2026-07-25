@@ -1,0 +1,32 @@
+name: dependency-audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install auditor
+        run: python -m pip install --upgrade pip-audit
+      - name: Reject committed artifacts
+        working-directory: arraypull_cpu_validation_bundle
+        run: python scripts/check_repo_hygiene.py
+      - name: Audit maintained dependency declarations
+        working-directory: arraypull_cpu_validation_bundle
+        run: |
+          pip-audit -r requirements-cpu.txt
+          pip-audit -r gpu/requirements.txt --no-deps --disable-pip
+          pip-audit subject

@@ -1,0 +1,39 @@
+{
+  "name": "soak",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 101, 257, 1024, 2026],
+  "legacy": {
+    "run_full_problem_bank": true,
+    "run_paper_benchmark": true,
+    "paper_repeats": 11
+  },
+  "numpy": {
+    "directional_cases_per_seed": 1024,
+    "vjp_reuse_widths": [1, 8, 32, 256, 4096, 16384, 65536],
+    "vjp_cotangents": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+    "eml_widths": [1, 16, 256, 4096, 16384, 65536],
+    "eml_depths": [1, 2, 4, 8, 16, 64, 256, 1024, 4096],
+    "timing_repeats": 25,
+    "timing_warmups": 8
+  },
+  "torch": {
+    "correctness_depths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "benchmark_depths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "batches": [1, 8, 64, 512, 2048, 8192],
+    "dtypes": ["float32", "float64"],
+    "threads": [1, 2, 4, 8, 16],
+    "timing_repeats": 25,
+    "timing_warmups": 8,
+    "negative_controls": true,
+    "run_inductor": true,
+    "inductor_max_depth": 9
+  },
+  "optimization": {
+    "dimensions": [2, 5, 10, 20, 64, 128, 256],
+    "repeats": 15,
+    "matrix_free_shapes": [[8, 16], [24, 48], [48, 96], [96, 192], [192, 384], [384, 768]]
+  },
+  "stress": {
+    "random_tree_cases": 10000,
+    "random_protocol_cases": 10000
+  }
+}

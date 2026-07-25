@@ -1,0 +1,61 @@
+defaults:
+  - _self_
+
+canonical:
+  environment: gpu/results/paper/environment_py311_torch2.11_cu128.json
+  environment_validation: gpu/results/paper/environment_validation.json
+  same_algorithm_runs:
+    - gpu/results/paper/same_algorithm_lm/20260725T051844Z-same_algorithm_lm/raw.json
+    - gpu/results/paper/same_algorithm_lm/20260725T051851Z-same_algorithm_lm/raw.json
+    - gpu/results/paper/same_algorithm_lm/20260725T051859Z-same_algorithm_lm/raw.json
+  memory_run: gpu/results/paper/same_algorithm_lm/20260725T051844Z-same_algorithm_lm/raw.json
+  mixed_formula_run: gpu/results/paper/mixed_formula_refinement/20260725T051907Z-mixed_formula_refinement/raw.json
+  mixed_formula_memory_run: gpu/results/paper/mixed_formula_refinement/20260725T051907Z-mixed_formula_refinement/raw.json
+  profile_summary: gpu/results/paper/profiles/constant_refinement_profile_summary.json
+  test_report: gpu/results/paper/tests/pytest-py311-torch2.11.xml
+  ranking_raw: gpu/results/ranking_fidelity/20260725T070255Z-ranking_fidelity/raw.json
+  ranking_analysis: gpu/results/ranking_fidelity/20260725T070255Z-ranking_fidelity/paired_analysis.json
+  structural_amortization: gpu/results/structural_amortization/20260725T071025Z-structural_amortization/raw.json
+  heterogeneous_correctness: gpu/results/heterogeneous_correctness/20260725T070201Z-heterogeneous_correctness/raw.json
+  live_search_raw: gpu/results/live_search/20260725T121819Z-live_search/raw.json
+  live_search_analysis: gpu/results/live_search/20260725T121819Z-live_search/paired_analysis.json
+  live_search_decision: gpu/results/live_search/20260725T121819Z-live_search/decision.json
+  live_search_latest_decision: gpu/results/live_search/live_search_decision.json
+
+thresholds:
+  same_pytorch_algorithm_speedup: 1.5
+  same_pytorch_algorithm_ci_low: 1.05
+  strongest_baseline_successful_throughput_speedup: 1.5
+  strongest_baseline_time_ratio: 0.70
+  required_formula_families: 3
+  required_gpu_architectures: 2
+  required_real_workloads: 2
+  public_api_overhead_ratio: 1.10
+
+observed_scope:
+  gpu_architectures: [ada]
+  real_workloads: 0
+  randomized_native_formulas_tested: 25
+  public_api_overhead_ratio_previous_environment: 1.055
+  public_api_overhead_environment_is_canonical: false
+  fused_formula_families: 1
+  fused_heterogeneous_statistics_engine: true
+  ranking_fidelity_measured: true
+  structural_search_implemented: true
+  controlled_host_search_measured: true
+  decision_path_accounted_time_to_equation_measured: true
+  time_to_equation_measured: false
+  mature_symbolic_regression_baseline_included: false
+
+output:
+  evidence: gpu/results/paper/central_results.json
+  decision: gpu/results/paper/paper_readiness_decision.json
+  identity_decision: gpu/results/research_identity_decision.json
+  checksums: gpu/results/paper/SHA256SUMS
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

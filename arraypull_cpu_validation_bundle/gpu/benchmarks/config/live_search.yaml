@@ -1,0 +1,123 @@
+defaults:
+  - ranking_fidelity
+  - _self_
+
+search:
+  name: live_search
+  seed: 20260729
+  quick: false
+  population: 256
+  candidate_budget_generations: 16
+  maximum_generations: 192
+  wall_time_budget_seconds: 2.0
+  train_samples: 256
+  selection_samples: 256
+  heldout_samples: 256
+  extrapolation_samples: 256
+  parameter_slots: 4
+  variables: [x0, x1]
+  initial_parameter_range: [-1.5, 1.5]
+  max_nodes: 16
+  max_stack: 8
+  initial_max_depth: 3
+  offspring_max_depth: 4
+  problem_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  noise_levels: [0.0]
+  equation_names:
+    - affine
+    - quadratic
+    - exponential
+    - rational
+  scorer_timing_repeats: 3
+  bootstrap_resamples: 10000
+  parent_pool_size: 48
+  audit_elite_size: 8
+  hybrid_elite_size: 48
+  complexity_weight: 1.0e-7
+  lineage_probe_samples: 16
+  cache_contract:
+    arraypull_cached: exact population shape and dtype precompiled in a
+      long-lived process; cache preparation is excluded from the search clock
+      and retained separately
+    elite_fitter: exact elite shapes precompiled as shared host infrastructure;
+      preparation is excluded for every arm and retained separately
+  arms:
+    - raw_loss
+    - one_adam
+    - xla_gn
+    - arraypull_cold
+    - arraypull_cached
+    - hybrid_arraypull_xla
+
+grammar:
+  unary_operators: [neg, square, exp, log, sin, cos]
+  binary_operators: [add, sub, mul, div]
+  constants: [-2.0, -1.0, -0.5, 0.5, 1.0, 2.0]
+  operator_probability: 0.70
+  unary_probability: 0.25
+  elitism_fraction: 0.08
+  crossover_fraction: 0.42
+  subtree_mutation_fraction: 0.28
+  point_mutation_fraction: 0.12
+  immigrant_fraction: 0.10
+
+lookahead:
+  damping: 1.0e-2
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  max_step_norm: 10.0
+  max_abs_parameter: 1.0e4
+  adam_learning_rate: 0.05
+
+refinement:
+  full_steps: 32
+  acceptance_threshold: 1.0e-4
+
+recovery:
+  symbolic_equivalence_required: true
+  high_precision_digits: 60
+  absolute_error: 2.0e-4
+  relative_error: 2.0e-4
+  heldout_relative_rmse: 2.0e-4
+  extrapolation_relative_rmse: 5.0e-4
+
+gate:
+  exact_recovery_gain: 0.10
+  full_refinement_reduction: 0.30
+  candidate_reduction: 0.20
+  directional_ci_lower_bound: 0.0
+
+quick:
+  population: 32
+  candidate_budget_generations: 3
+  maximum_generations: 5
+  wall_time_budget_seconds: 0.05
+  train_samples: 32
+  selection_samples: 32
+  heldout_samples: 32
+  extrapolation_samples: 32
+  max_nodes: 12
+  max_stack: 6
+  initial_max_depth: 2
+  offspring_max_depth: 3
+  problem_seeds: [0]
+  noise_levels: [0.0]
+  equation_names: [affine]
+  scorer_timing_repeats: 1
+  bootstrap_resamples: 200
+  parent_pool_size: 8
+  audit_elite_size: 2
+  hybrid_elite_size: 8
+  lineage_probe_samples: 8
+  full_steps: 4
+
+output:
+  directory: gpu/results/live_search
+  latest_decision: gpu/results/live_search/live_search_decision.json
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

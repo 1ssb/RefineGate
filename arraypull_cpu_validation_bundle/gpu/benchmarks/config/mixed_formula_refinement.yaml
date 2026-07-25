@@ -1,0 +1,120 @@
+defaults:
+  - _self_
+
+experiment:
+  name: mixed_formula_refinement
+  seed: 20260725
+  quick: false
+  warmup_runs: 1
+  measure_repeats: 3
+  bootstrap_resamples: 4000
+  target_loss_noiseless: 1.0e-8
+  target_loss_noise_multiplier: 1.0
+
+grid:
+  fits: [512, 2048]
+  samples: [128, 512, 2048]
+  noise: [0.0, 0.01]
+  seeds: 10
+  steps: [8, 16, 32]
+  families: [affine, exponential, sinusoid, rational, gaussian, logarithmic]
+
+quick:
+  fits: [512]
+  samples: [128, 512]
+  noise: [0.0]
+  seeds: 3
+  steps: [8, 16]
+  families: [affine, exponential, rational]
+  measure_repeats: 1
+
+methods:
+  - arraypull_native_eager_lm
+  - torch_compile_native_lm
+  - jax_jit_autodiff_lm
+  - scipy_least_squares
+
+scipy:
+  fits: 16
+  method: lm
+
+lm:
+  initial_damping: 1.0e-3
+  acceptance_threshold: 1.0e-4
+  max_step_norm: 10.0
+  gradient_tol: 1.0e-7
+  step_tol: 1.0e-7
+  cost_tol: 1.0e-10
+  max_abs_parameter: 1.0e4
+  diagonal_scaling: true
+  scale_floor: 1.0e-8
+  rank_tolerance: 1.0e-6
+  jitter_attempts: 3
+  record_history: false
+  compute_matrix_diagnostics: false
+
+formulas:
+  affine:
+    expression: a*x+b
+    variables: [x]
+    parameters: [a, b]
+    true_parameters: [1.7, -0.4]
+    initial_low: [-1.0, -1.0]
+    initial_high: [2.5, 1.0]
+    x_low: -1.0
+    x_high: 1.0
+  exponential:
+    expression: a*exp(b*x)+c
+    variables: [x]
+    parameters: [a, b, c]
+    true_parameters: [1.3, -0.8, 0.2]
+    initial_low: [0.4, -1.5, -0.5]
+    initial_high: [2.0, -0.1, 0.8]
+    x_low: 0.0
+    x_high: 2.0
+  sinusoid:
+    expression: a*sin(b*x)+c
+    variables: [x]
+    parameters: [a, b, c]
+    true_parameters: [1.2, 1.5, -0.1]
+    initial_low: [0.5, 0.8, -0.5]
+    initial_high: [2.0, 2.2, 0.5]
+    x_low: -1.5
+    x_high: 1.5
+  rational:
+    expression: a*x/(b+x)+c
+    variables: [x]
+    parameters: [a, b, c]
+    true_parameters: [2.0, 1.5, 0.1]
+    initial_low: [0.8, 0.5, -0.3]
+    initial_high: [3.0, 2.5, 0.5]
+    x_low: 0.1
+    x_high: 2.0
+  gaussian:
+    expression: a*exp(-b*x**2)+c
+    variables: [x]
+    parameters: [a, b, c]
+    true_parameters: [1.6, 0.9, 0.15]
+    initial_low: [0.7, 0.3, -0.2]
+    initial_high: [2.4, 1.8, 0.6]
+    x_low: -2.0
+    x_high: 2.0
+  logarithmic:
+    expression: a*log(b+x)+c
+    variables: [x]
+    parameters: [a, b, c]
+    true_parameters: [1.4, 1.2, -0.2]
+    initial_low: [0.5, 0.4, -0.8]
+    initial_high: [2.2, 2.0, 0.5]
+    x_low: 0.1
+    x_high: 2.0
+
+output:
+  directory: gpu/results/paper/mixed_formula_refinement
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null
