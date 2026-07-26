@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "cycles_per_iteration": 2,
+    "failure_code": "STOP_PROTOCOL_HOST_MISMATCH",
+    "generated_candidate_exact_once_assignment_available": false,
+    "iterations": 3,
+    "maximum_distinct_host_candidates_per_iteration": 44,
+    "memberships_per_iteration": 90,
+    "minimum_total_tournaments": 18,
+    "minimum_tournaments_per_cycle": 3,
+    "minimum_tournaments_per_iteration": 6,
+    "native_pool_size_is_budget_eligible": true,
+    "population_size": 32,
+    "qualification_passed": false,
+    "repeated_host_candidate_identity_is_guaranteed": true,
+    "total_membership_observations": 270,
+    "tournament_size": 15
+  },
+  "decision": "STOP_PROTOCOL_HOST_MISMATCH",
+  "forbidden_workarounds": [
+    "prefixing repeated observations with synthetic occurrence identities",
+    "combining unrelated tournaments",
+    "grouping candidates by generation"
+  ],
+  "frozen_search_configuration": {
+    "ncycles_per_iteration": 2,
+    "niterations": 3,
+    "population_size": 32,
+    "tournament_selection_n": 15
+  },
+  "host_event_type": "parent_tournament",
+  "proof": {
+    "children_replace_oldest_without_unique_pool_assignment": true,
+    "maximum_distinct_host_identities_per_iteration": 44,
+    "minimum_memberships_per_iteration": 90,
+    "native_pool_is_direct_competition": true,
+    "native_pool_size": 15,
+    "native_pool_size_at_least_ten": true,
+    "pigeonhole_duplicate_within_iteration": true,
+    "sampling_restarts_for_each_host_decision": true,
+    "sampling_without_replacement_scope": "within_one_tournament_only"
+  },
+  "pysr_version": "1.5.10",
+  "schema_version": 1,
+  "source_sha256": {
+    "Project.toml": "4ce454f979cb777017c0b5902dbb3461622d092e196c54f71d0cba69b130f2f2",
+    "pysr/sr.py": "f09567fcb5a81faf4d3fed5eb273229b12f0bdf18f22333db9a0666574144567",
+    "src/Population.jl": "cd621d201804c35bc93de1c307359ca5a8e698ad20e939b71cf688d0f97b167c",
+    "src/RegularizedEvolution.jl": "e7cebbe8461747bddd280773ee1d18a203d9a8859f74cedfcac2b5cbd3fd42c2",
+    "src/SingleIteration.jl": "c4013fa90138c411415607b2994462cc4ee5c597479d62a0cb5b0463fbff0288"
+  },
+  "status": "failed",
+  "study_id": "refinegate_offline_replay_v1",
+  "symbolic_regression_git_commit": "c3a974d8dfebf3ead2413fc670d9b86ef4a1c414",
+  "symbolic_regression_version": "1.11.3"
+}

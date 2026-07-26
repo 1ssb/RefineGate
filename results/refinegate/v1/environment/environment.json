@@ -1,0 +1,38 @@
+{
+  "cpu_model": "12th Gen Intel(R) Core(TM) i9-12900KF",
+  "direct_dependency_versions": {
+    "PyYAML": "6.0.3",
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "numpy": "2.2.6",
+    "pysr": "1.5.10",
+    "pytest": "9.1.1",
+    "ruff": "0.11.8",
+    "scipy": "1.15.3",
+    "sympy": "1.14.0"
+  },
+  "dirty_worktree": true,
+  "jax_version": "0.6.2",
+  "jaxlib_version": "0.6.2",
+  "julia_version": "1.12.6",
+  "logical_cpu_count": 24,
+  "operating_system": "Linux-6.11.0-24-generic-x86_64-with-glibc2.39",
+  "pysr_version": "1.5.10",
+  "python_version": "3.11.15",
+  "repository_commit": "7acc23d90f8efc1ec325324621dc1998bb86588f",
+  "schema_version": 1,
+  "scipy_version": "1.15.3",
+  "study_id": "refinegate_offline_replay_v1",
+  "symbolic_regression_git_commit": "c3a974d8dfebf3ead2413fc670d9b86ef4a1c414",
+  "symbolic_regression_version": "1.11.3",
+  "thread_environment": {
+    "JAX_ENABLE_X64": "True",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "thread_environment_matches_protocol": true
+}
