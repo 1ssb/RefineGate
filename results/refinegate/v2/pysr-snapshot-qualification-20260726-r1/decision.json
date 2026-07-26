@@ -1,0 +1,582 @@
+{
+  "configuration": {
+    "deterministic": true,
+    "ncycles_per_iteration": 2,
+    "niterations": 3,
+    "parallelism": "serial",
+    "population_size": 20,
+    "populations": 1,
+    "seeds": [
+      1729,
+      2718
+    ],
+    "tournament_selection_n": 15
+  },
+  "decision": "STOP_SNAPSHOT",
+  "environment": {
+    "julia": "1.12.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pysr": "1.5.10",
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:12:50) [MSC v.1942 64 bit (AMD64)]",
+    "symbolicregression": "1.11.3"
+  },
+  "pairs": [
+    {
+      "checks": {
+        "final_population_exact_match": false,
+        "final_snapshot_matches_state": false,
+        "hall_of_fame_exact_match": true,
+        "repeated_host_identities_observed": false,
+        "snapshot_population_sizes": true
+      },
+      "final_population": [
+        {
+          "birth": 241,
+          "complexity": 5,
+          "cost": 0.02992493058650123,
+          "expression": "x0 + (x0 + -0.4000000000548737)",
+          "loss": 0.12252631578947369,
+          "member_index": 1,
+          "output_index": 1,
+          "parent": "8882497405538498539",
+          "population_index": 1,
+          "ref": "2719760700504259086"
+        },
+        {
+          "birth": 242,
+          "complexity": 5,
+          "cost": 0.02992493058650123,
+          "expression": "x0 + (x0 + -0.4000000000548737)",
+          "loss": 0.12252631578947369,
+          "member_index": 2,
+          "output_index": 1,
+          "parent": "6730577935062917823",
+          "population_index": 1,
+          "ref": "3759552326037682623"
+        },
+        {
+          "birth": 243,
+          "complexity": 5,
+          "cost": 0.02992493058650122,
+          "expression": "x0 + (x0 + -0.39999999996015745)",
+          "loss": 0.12252631578947366,
+          "member_index": 3,
+          "output_index": 1,
+          "parent": "4176253497012150579",
+          "population_index": 1,
+          "ref": "2791298867399749173"
+        },
+        {
+          "birth": 244,
+          "complexity": 7,
+          "cost": 0.03011611567922354,
+          "expression": "(x0 + -0.28843843520754453) + (x0 + -0.08358301985458574)",
+          "loss": 0.12330911476631412,
+          "member_index": 4,
+          "output_index": 1,
+          "parent": "3565466990241273694",
+          "population_index": 1,
+          "ref": "4797544417533146012"
+        },
+        {
+          "birth": 245,
+          "complexity": 1,
+          "cost": 0.9609227710554278,
+          "expression": "-0.3999999999645718",
+          "loss": 3.9344561403508753,
+          "member_index": 5,
+          "output_index": 1,
+          "parent": "6255534820582048495",
+          "population_index": 1,
+          "ref": "1446455735111490460"
+        },
+        {
+          "birth": 246,
+          "complexity": 7,
+          "cost": 0.03907722894457203,
+          "expression": "(x0 / 1.9866210888466418) + (x0 * 1.1966327471216847)",
+          "loss": 0.15999999999999992,
+          "member_index": 6,
+          "output_index": 1,
+          "parent": "1755001870284738596",
+          "population_index": 1,
+          "ref": "2772667976604599681"
+        },
+        {
+          "birth": 247,
+          "complexity": 5,
+          "cost": 0.03011611567922354,
+          "expression": "(x0 + x0) + -0.37202145506213025",
+          "loss": 0.12330911476631412,
+          "member_index": 7,
+          "output_index": 1,
+          "parent": "8457790438473964597",
+          "population_index": 1,
+          "ref": "4894647401570429549"
+        },
+        {
+          "birth": 248,
+          "complexity": 7,
+          "cost": 0.5086209851575089,
+          "expression": "x0 + (x0 + (x0 / x0))",
+          "loss": 2.082526315789474,
+          "member_index": 8,
+          "output_index": 1,
+          "parent": "2965076223943127752",
+          "population_index": 1,
+          "ref": "479339819246312790"
+        },
+        {
+          "birth": 249,
+          "complexity": 5,
+          "cost": 0.02992493058650123,
+          "expression": "(x0 + x0) + -0.39999999995143565",
+          "loss": 0.12252631578947369,
+          "member_index": 9,
+          "output_index": 1,
+          "parent": "329076867417916667",
+          "population_index": 1,
+          "ref": "6454023387305691848"
+        },
+        {
+          "birth": 250,
+          "complexity": 7,
+          "cost": 1.0124185739897327e-25,
+          "expression": "(1.7000000000005513 - (0.4000000000000264 / x0)) * x0",
+          "loss": 4.145303446877538e-25,
+          "member_index": 10,
+          "output_index": 1,
+          "parent": "2974054737633505990",
+          "population_index": 1,
+          "ref": "5255405000438641439"
+        },
+        {
+          "birth": 251,
+          "complexity": 1,
+          "cost": 0.9609227710554278,
+          "expression": "-0.3999999999645718",
+          "loss": 3.9344561403508753,
+          "member_index": 11,
+          "output_index": 1,
+          "parent": "412680569366619056",
+          "population_index": 1,
+          "ref": "1326180815700082743"
+        },
+        {
+          "birth": 252,
+          "complexity": 3,
+          "cost": 1.5053988276336567,
+          "expression": "x0 * -0.3999999999645718",
+          "loss": 6.163789473481636,
+          "member_index": 12,
+          "output_index": 1,
+          "parent": "623882661286307204",
+          "population_index": 1,
+          "ref": "2966974259856284448"
+        },
+        {
+          "birth": 253,
+          "complexity": 1,
+          "cost": 0.960922771055428,
+          "expression": "-0.3999999997171743",
+          "loss": 3.934456140350876,
+          "member_index": 13,
+          "output_index": 1,
+          "parent": "5456148816644200307",
+          "population_index": 1,
+          "ref": "5224948377521673609"
+        },
+        {
+          "birth": 254,
+          "complexity": 1,
+          "cost": 0.9609501181502191,
+          "expression": "-0.38941834227601896",
+          "loss": 3.9345681118310645,
+          "member_index": 14,
+          "output_index": 1,
+          "parent": "5733757192955385749",
+          "population_index": 1,
+          "ref": "3583129132240031590"
+        },
+        {
+          "birth": 255,
+          "complexity": 7,
+          "cost": 1.0124185739897327e-25,
+          "expression": "(1.7000000000005513 - (0.4000000000000264 / x0)) * x0",
+          "loss": 4.145303446877538e-25,
+          "member_index": 15,
+          "output_index": 1,
+          "parent": "2974054737633505990",
+          "population_index": 1,
+          "ref": "6648835551788121364"
+        },
+        {
+          "birth": 256,
+          "complexity": 6,
+          "cost": 0.8369454666137266,
+          "expression": "sin((x0 * -0.847627324351146) + x0)",
+          "loss": 3.4268365049154017,
+          "member_index": 16,
+          "output_index": 1,
+          "parent": "5404104199996337109",
+          "population_index": 1,
+          "ref": "6151679008052173660"
+        },
+        {
+          "birth": 257,
+          "complexity": 6,
+          "cost": 1.194615508128333,
+          "expression": "exp(x0 * (x0 * -0.6734462664533114))",
+          "loss": 4.891300802614435,
+          "member_index": 17,
+          "output_index": 1,
+          "parent": "4826521525041947430",
+          "population_index": 1,
+          "ref": "1997426543714049030"
+        },
+        {
+          "birth": 258,
+          "complexity": 7,
+          "cost": 12528.275125039643,
+          "expression": "1.5222082809411204 / ((x0 * x0) / 0.45340533688155066)",
+          "loss": 51296.473013723706,
+          "member_index": 18,
+          "output_index": 1,
+          "parent": "9222678010391987127",
+          "population_index": 1,
+          "ref": "7813751962734513326"
+        },
+        {
+          "birth": 259,
+          "complexity": 5,
+          "cost": 0.029924930586501215,
+          "expression": "x0 + (x0 + -0.4000000000067957)",
+          "loss": 0.12252631578947364,
+          "member_index": 19,
+          "output_index": 1,
+          "parent": "6082887936619380937",
+          "population_index": 1,
+          "ref": "7510912337349415890"
+        },
+        {
+          "birth": 260,
+          "complexity": 1,
+          "cost": 4.022353341380941,
+          "expression": "3.1404651102541856",
+          "loss": 16.469349337278057,
+          "member_index": 20,
+          "output_index": 1,
+          "parent": "2784581702603704455",
+          "population_index": 1,
+          "ref": "142694335510136779"
+        }
+      ],
+      "hall_of_fame": [
+        {
+          "complexity": 1,
+          "equation": "-0.3999999999645718",
+          "loss": 3.9344561403508753
+        },
+        {
+          "complexity": 5,
+          "equation": "x0 + (x0 + -0.4000000000067957)",
+          "loss": 0.1225263157894736
+        },
+        {
+          "complexity": 7,
+          "equation": "(1.7000000000005513 - (0.4000000000000264 / x0)) * x0",
+          "loss": 4.145303446877538e-25
+        }
+      ],
+      "passed": false,
+      "repeated_ref_count": 0,
+      "seed": 1729,
+      "snapshot_path": "snapshots-seed-1729.jsonl",
+      "snapshot_record_count": 40,
+      "snapshot_sha256": "f37e71914f20e42341e83753508221a20ed247a664ba9b611927f10557f7fcc4",
+      "snapshot_steps": [
+        1,
+        2
+      ],
+      "unique_ref_count": 40
+    },
+    {
+      "checks": {
+        "final_population_exact_match": false,
+        "final_snapshot_matches_state": false,
+        "hall_of_fame_exact_match": true,
+        "repeated_host_identities_observed": false,
+        "snapshot_population_sizes": true
+      },
+      "final_population": [
+        {
+          "birth": 489,
+          "complexity": 7,
+          "cost": 0.06091043804520929,
+          "expression": "((x0 / -0.4695547034471052) * -0.9098044511897198) + -0.8153857287617928",
+          "loss": 0.24939511706566878,
+          "member_index": 1,
+          "output_index": 1,
+          "parent": "6554062585658808742",
+          "population_index": 1,
+          "ref": "8408212568062128015"
+        },
+        {
+          "birth": 490,
+          "complexity": 8,
+          "cost": 0.19721652730806097,
+          "expression": "(sin(x0 + x0) + x0) + -0.40000000289270565",
+          "loss": 0.8074944212151665,
+          "member_index": 2,
+          "output_index": 1,
+          "parent": "1502662312539976067",
+          "population_index": 1,
+          "ref": "1845608837458476952"
+        },
+        {
+          "birth": 491,
+          "complexity": 6,
+          "cost": 0.4144882463803723,
+          "expression": "sin((x0 / -19.165852474292663) * -19.103814619656976)",
+          "loss": 1.697103945495382,
+          "member_index": 3,
+          "output_index": 1,
+          "parent": "8361432746651332960",
+          "population_index": 1,
+          "ref": "5720572332080597543"
+        },
+        {
+          "birth": 492,
+          "complexity": 3,
+          "cost": 0.03907722894457203,
+          "expression": "x0 / 0.5882352941800333",
+          "loss": 0.15999999999999992,
+          "member_index": 4,
+          "output_index": 1,
+          "parent": "1335646887145150788",
+          "population_index": 1,
+          "ref": "6142956756951237004"
+        },
+        {
+          "birth": 493,
+          "complexity": 7,
+          "cost": 2.7859339763785056,
+          "expression": "((x0 * x0) - x0) - 1.7614035087058821",
+          "loss": 11.406884476195104,
+          "member_index": 5,
+          "output_index": 1,
+          "parent": "1317697736685368385",
+          "population_index": 1,
+          "ref": "6638062333302804919"
+        },
+        {
+          "birth": 494,
+          "complexity": 3,
+          "cost": 0.17561290968605553,
+          "expression": "x0 / 0.42720295927324514",
+          "loss": 0.7190393563889539,
+          "member_index": 6,
+          "output_index": 1,
+          "parent": "551145609436141760",
+          "population_index": 1,
+          "ref": "5913012571388267641"
+        },
+        {
+          "birth": 495,
+          "complexity": 3,
+          "cost": 0.17561290968605553,
+          "expression": "x0 / 0.42720295927324514",
+          "loss": 0.7190393563889539,
+          "member_index": 7,
+          "output_index": 1,
+          "parent": "7552360246082234570",
+          "population_index": 1,
+          "ref": "5680553718461313521"
+        },
+        {
+          "birth": 496,
+          "complexity": 3,
+          "cost": 0.03907722894457203,
+          "expression": "x0 / 0.5882352941800333",
+          "loss": 0.15999999999999992,
+          "member_index": 8,
+          "output_index": 1,
+          "parent": "556341147326040751",
+          "population_index": 1,
+          "ref": "5214796434784464787"
+        },
+        {
+          "birth": 497,
+          "complexity": 9,
+          "cost": 0.1591895508842034,
+          "expression": "(sin(exp(x0) + x0) + x0) + -0.1396624660256991",
+          "loss": 0.6517946340975248,
+          "member_index": 9,
+          "output_index": 1,
+          "parent": "520633583555694027",
+          "population_index": 1,
+          "ref": "5188900905383187212"
+        },
+        {
+          "birth": 498,
+          "complexity": 8,
+          "cost": 0.3047766750819235,
+          "expression": "((x0 + sin(x0)) + x0) + -0.39999999999105995",
+          "loss": 1.2478947287249056,
+          "member_index": 10,
+          "output_index": 1,
+          "parent": "3308804963324333521",
+          "population_index": 1,
+          "ref": "7216592480433876010"
+        },
+        {
+          "birth": 499,
+          "complexity": 9,
+          "cost": 0.1591895508842034,
+          "expression": "(sin(exp(x0) + x0) + x0) + -0.1396624660256991",
+          "loss": 0.6517946340975248,
+          "member_index": 11,
+          "output_index": 1,
+          "parent": "7758289794686403642",
+          "population_index": 1,
+          "ref": "7056275191496302993"
+        },
+        {
+          "birth": 500,
+          "complexity": 9,
+          "cost": 1.0020575545924044,
+          "expression": "sin((exp(x0) + x0) + x0) + -0.1396624660256991",
+          "loss": 4.102880707385854,
+          "member_index": 12,
+          "output_index": 1,
+          "parent": "1192880281640951631",
+          "population_index": 1,
+          "ref": "4377660931012683969"
+        },
+        {
+          "birth": 501,
+          "complexity": 1,
+          "cost": 0.9885181256384026,
+          "expression": "-0.06386316920423764",
+          "loss": 4.047444109368296,
+          "member_index": 13,
+          "output_index": 1,
+          "parent": "635877875208594968",
+          "population_index": 1,
+          "ref": "7934021445109515277"
+        },
+        {
+          "birth": 502,
+          "complexity": 3,
+          "cost": 0.03907722894457203,
+          "expression": "x0 / 0.5882352941800333",
+          "loss": 0.15999999999999992,
+          "member_index": 14,
+          "output_index": 1,
+          "parent": "1335646887145150788",
+          "population_index": 1,
+          "ref": "7967994518141735962"
+        },
+        {
+          "birth": 503,
+          "complexity": 6,
+          "cost": 0.9588300503372267,
+          "expression": "exp((x0 / 0.8076326466483065) - 0.6254263597769096)",
+          "loss": 3.9258875871561973,
+          "member_index": 15,
+          "output_index": 1,
+          "parent": "4901040237455320536",
+          "population_index": 1,
+          "ref": "7505223599694916333"
+        },
+        {
+          "birth": 504,
+          "complexity": 7,
+          "cost": 5.578506211217856,
+          "expression": "((x0 + x0) * -1.142737279242328) + -1.5029077595616884",
+          "loss": 22.84094901050645,
+          "member_index": 16,
+          "output_index": 1,
+          "parent": "157974659279641582",
+          "population_index": 1,
+          "ref": "4832035964683407837"
+        },
+        {
+          "birth": 505,
+          "complexity": 7,
+          "cost": 0.9238840787286305,
+          "expression": "x0 * ((x0 / -1.1741352450410212) + 0.44894691806922277)",
+          "loss": 3.782802839122853,
+          "member_index": 17,
+          "output_index": 1,
+          "parent": "6104097234552486573",
+          "population_index": 1,
+          "ref": "3881047745150968699"
+        },
+        {
+          "birth": 506,
+          "complexity": 1,
+          "cost": 1.3994607761344855,
+          "expression": "0.9399905326804254",
+          "loss": 5.730030768024046,
+          "member_index": 18,
+          "output_index": 1,
+          "parent": "892900573484678751",
+          "population_index": 1,
+          "ref": "4544438282117833540"
+        },
+        {
+          "birth": 507,
+          "complexity": 7,
+          "cost": 2.4239193775065986,
+          "expression": "-2.015047542613462 - ((x0 - 1.3345859678888479) + -0.2804615746733734)",
+          "loss": 9.924631578947366,
+          "member_index": 19,
+          "output_index": 1,
+          "parent": "8842852714170047117",
+          "population_index": 1,
+          "ref": "559406199550306096"
+        },
+        {
+          "birth": 508,
+          "complexity": 5,
+          "cost": 15200.167683348363,
+          "expression": "x0 + exp(exp(x0))",
+          "loss": 62236.41990544865,
+          "member_index": 20,
+          "output_index": 1,
+          "parent": "3580022335141923522",
+          "population_index": 1,
+          "ref": "4363408023249900830"
+        }
+      ],
+      "hall_of_fame": [
+        {
+          "complexity": 1,
+          "equation": "-0.06386316920423764",
+          "loss": 4.047444109368296
+        },
+        {
+          "complexity": 3,
+          "equation": "x0 / 0.5882352941800333",
+          "loss": 0.1599999999999999
+        }
+      ],
+      "passed": false,
+      "repeated_ref_count": 0,
+      "seed": 2718,
+      "snapshot_path": "snapshots-seed-2718.jsonl",
+      "snapshot_record_count": 40,
+      "snapshot_sha256": "4a12664de6ea5806cf4368274036e3d3ea7a045c9d720c7ccf956219b0876db8",
+      "snapshot_steps": [
+        1,
+        2
+      ],
+      "unique_ref_count": 40
+    }
+  ],
+  "qualification_passed": false,
+  "result_bearing": false,
+  "schema_version": 1,
+  "study_id": "refinegate_pysr_snapshot_qualification_v2"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "study_id": "refinegate_decision_aware_cpu_v2_smoke",
+  "frozen": true,
+  "families": [
+    "affine",
+    "quadratic",
+    "cubic",
+    "exponential",
+    "rational",
+    "saturation",
+    "sinusoid",
+    "gaussian",
+    "logarithmic",
+    "eml"
+  ],
+  "calibration_seed_base": 31000,
+  "test_seed_base": 41000,
+  "population_seed_base": 51000,
+  "population_size": 28,
+  "noise_fraction": 0.01,
+  "high_fidelity_restarts": 3,
+  "high_fidelity_max_nfev": 80,
+  "alpha": 0.2,
+  "tournament_count": 24,
+  "tournament_size": 10,
+  "keep_count": 2,
+  "max_new_refinements_per_event": 2,
+  "study_seed": 20260726
+}

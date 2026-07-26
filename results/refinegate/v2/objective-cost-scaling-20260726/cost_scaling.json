@@ -1,0 +1,83 @@
+{
+  "cost_model": {
+    "gn_noopt": {
+      "fixed_seconds": 19.563397699996138,
+      "milliseconds_per_evaluation": 2.3379445870383613,
+      "per_evaluation_ratio_vs_raw": 2.8258331099399245,
+      "seconds_per_evaluation": 0.0023379445870383613
+    },
+    "native_default": {
+      "fixed_seconds": 11.379358099977258,
+      "milliseconds_per_evaluation": -0.030599079220145712,
+      "per_evaluation_ratio_vs_raw": -0.036984576825876546,
+      "seconds_per_evaluation": -3.059907922014571e-05
+    },
+    "raw_noopt": {
+      "fixed_seconds": 9.335625999985496,
+      "milliseconds_per_evaluation": 0.8273470145192207,
+      "per_evaluation_ratio_vs_raw": 1.0,
+      "seconds_per_evaluation": 0.0008273470145192207
+    }
+  },
+  "observations": [
+    {
+      "arm": "raw_noopt",
+      "evaluations": 512,
+      "process_seconds": 19.30102050001733,
+      "search_seconds": 9.912700699991547
+    },
+    {
+      "arm": "raw_noopt",
+      "evaluations": 1024,
+      "process_seconds": 17.510042699985206,
+      "search_seconds": 9.952619799994864
+    },
+    {
+      "arm": "raw_noopt",
+      "evaluations": 2048,
+      "process_seconds": 19.35484300000826,
+      "search_seconds": 11.106769200006966
+    },
+    {
+      "arm": "gn_noopt",
+      "evaluations": 512,
+      "process_seconds": 29.158574900007807,
+      "search_seconds": 21.130375100008678
+    },
+    {
+      "arm": "gn_noopt",
+      "evaluations": 1024,
+      "process_seconds": 29.373446199984755,
+      "search_seconds": 21.402528299950063
+    },
+    {
+      "arm": "gn_noopt",
+      "evaluations": 2048,
+      "process_seconds": 50.68377100001089,
+      "search_seconds": 24.536483099975158
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 512,
+      "process_seconds": 19.433696799969766,
+      "search_seconds": 11.373984200006817
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 1024,
+      "process_seconds": 19.410522799997125,
+      "search_seconds": 11.332585399970412
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 2048,
+      "process_seconds": 19.494937799987383,
+      "search_seconds": 11.32183760002954
+    }
+  ],
+  "result_bearing": false,
+  "schema_version": 1,
+  "seed": 808,
+  "study_id": "refinegate_objective_cost_scaling_probe_v2",
+  "task_id": "quadratic_1d"
+}

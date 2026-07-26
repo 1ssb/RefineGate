@@ -1,0 +1,44 @@
+{
+  "capture": "C:\\Users\\t-rudrab\\OneDrive - Microsoft\\Desktop\\RefineGate\\results\\refinegate\\v2\\pysr-transfer-capture-20260726-r1",
+  "distinct_captured_expressions": 313,
+  "fusable_expressions": 312,
+  "parsed_expressions": 313,
+  "pysr_gauss_newton_ms_per_evaluation": 2.2,
+  "pysr_raw_ms_per_evaluation": 0.01,
+  "result_bearing": true,
+  "rows": [
+    {
+      "agreeing_candidates": 500,
+      "fused_ms_per_candidate": 0.08169824212700405,
+      "fused_seconds": 0.041829499969026074,
+      "loop_ms_per_candidate": 3.895573144518494,
+      "loop_seconds": 1.9945334499934688,
+      "max_relative_score_difference": 3.937338795326169e-13,
+      "population_size": 512,
+      "speedup": 47.68245978245931
+    },
+    {
+      "agreeing_candidates": 1003,
+      "fused_ms_per_candidate": 0.09917744139897877,
+      "fused_seconds": 0.10155769999255426,
+      "loop_ms_per_candidate": 4.691181347652673,
+      "loop_seconds": 4.803769699996337,
+      "max_relative_score_difference": 3.937338795326169e-13,
+      "population_size": 1024,
+      "speedup": 47.30089102400436
+    },
+    {
+      "agreeing_candidates": 2006,
+      "fused_ms_per_candidate": 0.10502973631787427,
+      "fused_seconds": 0.2151008999790065,
+      "loop_ms_per_candidate": 4.923209399422035,
+      "loop_seconds": 10.082732850016328,
+      "max_relative_score_difference": 3.937338795326169e-13,
+      "population_size": 2048,
+      "speedup": 46.87443358442659
+    }
+  ],
+  "samples": 128,
+  "schema_version": 1,
+  "study_id": "refinegate_fused_population_benchmark_v2"
+}

@@ -1,0 +1,12 @@
+# RefineGate v1 direct Python dependencies.
+# SymbolicRegression.jl is pinned separately by
+# scripts/prepare_symbolicregression_backend.sh.
+pysr==1.5.10
+numpy==2.2.6
+scipy==1.15.3
+sympy==1.14.0
+jax==0.6.2
+jaxlib==0.6.2
+PyYAML==6.0.3
+pytest==9.1.1
+ruff==0.11.8

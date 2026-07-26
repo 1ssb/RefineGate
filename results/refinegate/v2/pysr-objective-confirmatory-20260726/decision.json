@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "completion": {
+      "observed": 1.0,
+      "passed": true,
+      "threshold": 0.95
+    },
+    "positive_quality_families_vs_native_default": {
+      "observed": 5,
+      "passed": true,
+      "threshold": 4
+    },
+    "positive_quality_families_vs_raw_noopt": {
+      "observed": 6,
+      "passed": true,
+      "threshold": 4
+    },
+    "quality_ci_vs_native_default": {
+      "observed_lower": 1.841924680737156,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "quality_ci_vs_raw_noopt": {
+      "observed_lower": 2.4885801866307085,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recovery_ci_vs_native_default": {
+      "observed_lower": 0.1,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recovery_ci_vs_raw_noopt": {
+      "observed_lower": 0.11666666666666667,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recovery_gain_vs_native_default": {
+      "observed": 0.21666666666666667,
+      "passed": true,
+      "threshold": 0.1
+    },
+    "recovery_gain_vs_raw_noopt": {
+      "observed": 0.23333333333333334,
+      "passed": true,
+      "threshold": 0.1
+    },
+    "runtime_ratio_vs_native_default": {
+      "observed": 1.9160524053261856,
+      "passed": true,
+      "threshold": 3.0
+    },
+    "runtime_ratio_vs_raw_noopt": {
+      "observed": 2.070063095887109,
+      "passed": true,
+      "threshold": 3.0
+    }
+  },
+  "decision": "CONTINUE_TO_EQUAL_TIME",
+  "gate_passed": true,
+  "schema_version": 1
+}

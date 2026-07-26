@@ -1,0 +1,17 @@
+name: refinegate-v1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - git
+  - pip:
+      - pysr==1.5.10
+      - numpy==2.2.6
+      - scipy==1.15.3
+      - sympy==1.14.0
+      - jax==0.6.2
+      - jaxlib==0.6.2
+      - PyYAML==6.0.3
+      - pytest==9.1.1
+      - ruff==0.11.8

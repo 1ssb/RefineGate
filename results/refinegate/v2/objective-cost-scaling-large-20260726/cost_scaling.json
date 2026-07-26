@@ -1,0 +1,59 @@
+{
+  "cost_model": {
+    "native_default": {
+      "fixed_seconds": 12.205148550901319,
+      "milliseconds_per_evaluation": 0.008610660517465845,
+      "per_evaluation_ratio_vs_raw": 0.8508254958031185,
+      "seconds_per_evaluation": 8.610660517465845e-06
+    },
+    "raw_noopt": {
+      "fixed_seconds": 10.96952480787553,
+      "milliseconds_per_evaluation": 0.010120360238309499,
+      "per_evaluation_ratio_vs_raw": 1.0,
+      "seconds_per_evaluation": 1.0120360238309499e-05
+    }
+  },
+  "observations": [
+    {
+      "arm": "raw_noopt",
+      "evaluations": 2048,
+      "process_seconds": 19.12744539999403,
+      "search_seconds": 11.009311300003901
+    },
+    {
+      "arm": "raw_noopt",
+      "evaluations": 32768,
+      "process_seconds": 21.869213800004218,
+      "search_seconds": 11.279536099988036
+    },
+    {
+      "arm": "raw_noopt",
+      "evaluations": 262144,
+      "process_seconds": 23.973687599995174,
+      "search_seconds": 13.625069200003054
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 2048,
+      "process_seconds": 20.35925139999017,
+      "search_seconds": 12.216023299959488
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 32768,
+      "process_seconds": 22.00603330001468,
+      "search_seconds": 12.494967899983749
+    },
+    {
+      "arm": "native_default",
+      "evaluations": 262144,
+      "process_seconds": 24.082045800052583,
+      "search_seconds": 14.461476200027391
+    }
+  ],
+  "result_bearing": false,
+  "schema_version": 1,
+  "seed": 808,
+  "study_id": "refinegate_objective_cost_scaling_probe_v2",
+  "task_id": "quadratic_1d"
+}

@@ -1,0 +1,58 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle
+    schedule:
+      interval: weekly
+    # These are validated environment contracts. Routine version jumps are
+    # reviewed deliberately; security-update PRs remain enabled.
+    open-pull-requests-limit: 0
+    groups:
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle/gpu
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      gpu-python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /arraypull_cpu_validation_bundle/subject
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      subject-python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: /arraypull_cpu_validation_bundle/gpu/docker
+    schedule:
+      interval: weekly
+    # CUDA major/minor upgrades must be coordinated with the PyTorch wheel,
+    # Triton, host driver, and the paper-validation environment.
+    ignore:
+      - dependency-name: nvidia/cuda
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor

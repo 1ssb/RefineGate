@@ -1,0 +1,21 @@
+# Normalize line endings so checksummed evidence verifies identically on every
+# platform. Without this, core.autocrlf=true rewrites LF to CRLF on checkout and
+# the SHA-256 records under results/ fail to verify.
+* text=auto eol=lf
+
+*.jl   text eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+
+SHA256SUMS text eol=lf
+
+*.png binary
+*.jpg binary
+*.gz  binary
+*.zip binary

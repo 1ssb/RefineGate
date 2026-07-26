@@ -1,0 +1,15 @@
+{
+  "blocking_failures": [
+    "STOP_PROTOCOL_HOST_MISMATCH"
+  ],
+  "decision": "STOP_PROTOCOL_HOST_MISMATCH",
+  "passivity_qualification_run": false,
+  "qualification_passed": false,
+  "reason": "Native parent tournaments reuse host candidate identities across decisions and do not assign every generated child to exactly one pool.",
+  "reconstruction_qualification_run": false,
+  "result_bearing_capture_authorized": false,
+  "schema_version": 1,
+  "selection_semantics_passed": false,
+  "selection_semantics_sha256": "4239bae4b0380e6ff7db723631dcaaac27730ef454bbeec7e4dafc5a916cd733",
+  "study_id": "refinegate_offline_replay_v1"
+}

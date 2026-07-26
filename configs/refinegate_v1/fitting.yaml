@@ -1,0 +1,49 @@
+schema_version: 1
+study_id: refinegate_offline_replay_v1
+frozen: true
+
+cheap_fit:
+  provider: host_native
+  score: mean_squared_error
+  precision_bits: 64
+  behavior_unmodified_during_capture: true
+
+curvature_probe:
+  role: allocation_feature_only
+  identity: curvsift_one_step_probe
+  precision_bits: 64
+  steps: 1
+  damping: 0.001
+  diagonal_scaling: true
+  required_outputs:
+    - lookahead_loss
+    - predicted_reduction
+    - actual_reduction
+    - gain_ratio
+    - gradient_norm
+    - condition_number
+    - domain_valid
+    - numerical_uncertainty
+    - wall_time_seconds
+  implementation_constraint: no_custom_gpu_backend
+
+oracle:
+  role: common_empirical_high_budget_reference
+  implementation: external_provider
+  provider_selection_status: must_be_declared_before_result_bearing_capture
+  acceptable_provider_families:
+    - sage_fit
+    - multistart_trust_region_least_squares
+    - robust_xla_refinement
+    - strongest_host_optimizer
+  precision_bits: 64
+  same_provider_and_config_for_every_candidate: true
+  failures_are_recorded_not_dropped: true
+  complete_successful_coverage_required_for_gate: true
+
+prohibited:
+  - post_hoc_oracle_switching
+  - candidate_specific_oracle_budgets
+  - arraypull_backend
+  - triton
+  - new_optimizer_implementation

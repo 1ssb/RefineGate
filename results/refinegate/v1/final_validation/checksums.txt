@@ -1,0 +1,16 @@
+QUALIFICATION_DECISION.json: OK
+QUALIFICATION_REPORT.md: OK
+REFINEGATE_FINAL_DECISION.json: OK
+REFINEGATE_FINAL_DECISION.md: OK
+results/refinegate/v1/preflight/git_status.txt: OK
+results/refinegate/v1/preflight/git_head.txt: OK
+results/refinegate/v1/preflight/frozen_config_sha256.txt: OK
+results/refinegate/v1/preflight/pytest.txt: OK
+results/refinegate/v1/preflight/ruff.txt: OK
+results/refinegate/v1/preflight/compileall.txt: OK
+results/refinegate/v1/environment/environment.json: OK
+results/refinegate/v1/qualification/passivity.json: OK
+results/refinegate/v1/qualification/selection_semantics.json: OK
+results/refinegate/v1/qualification/reconstruction.json: OK
+results/refinegate/v1/STUDY_MANIFEST.json: OK
+results/refinegate/v1/REPRODUCE.md: OK

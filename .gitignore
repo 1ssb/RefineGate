@@ -1,0 +1,50 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+.venv/
+venv/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Build and release outputs
+/dist/
+/build/
+/*.zip
+/*.tar
+/*.tar.gz
+*.whl
+*.so
+*.dylib
+*.dll
+*.pt
+*.pth
+*.npy
+*.npz
+*.parquet
+*.arrow
+
+# Generated evidence. Bulk run outputs stay out of Git; small frozen decision
+# records and benchmark summaries are force-added so results stay inspectable.
+/results/
+/.refinegate-cache/
+/.external/
+*.nsys-rep
+*.sqlite
+
+# Julia / PySR local state
+/julia_env/
+/pysr_output/

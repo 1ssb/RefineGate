@@ -1,0 +1,54 @@
+{
+  "capture": "C:\\Users\\t-rudrab\\OneDrive - Microsoft\\Desktop\\RefineGate\\results\\refinegate\\v2\\pysr-transfer-capture-20260726-r1",
+  "distinct_captured_expressions": 313,
+  "fusable_expressions": 312,
+  "parsed_expressions": 313,
+  "pysr_gauss_newton_ms_per_evaluation": 2.2,
+  "pysr_raw_ms_per_evaluation": 0.01,
+  "result_bearing": true,
+  "rows": [
+    {
+      "agreeing_candidates": 8,
+      "fused_ms_per_candidate": 0.39113750244723633,
+      "fused_seconds": 0.0031291000195778906,
+      "loop_ms_per_candidate": 3.099587505857926,
+      "loop_seconds": 0.024796700046863407,
+      "max_relative_score_difference": 2.0335924327538664e-14,
+      "population_size": 8,
+      "speedup": 7.924546959738421
+    },
+    {
+      "agreeing_candidates": 31,
+      "fused_ms_per_candidate": 0.09761250112205744,
+      "fused_seconds": 0.003123600035905838,
+      "loop_ms_per_candidate": 3.209678125131177,
+      "loop_seconds": 0.10270970000419766,
+      "max_relative_score_difference": 5.5705806018701817e-14,
+      "population_size": 32,
+      "speedup": 32.881834685474395
+    },
+    {
+      "agreeing_candidates": 122,
+      "fused_ms_per_candidate": 0.07372187474175007,
+      "fused_seconds": 0.009436399966944009,
+      "loop_ms_per_candidate": 2.952156250103144,
+      "loop_seconds": 0.37787600001320243,
+      "max_relative_score_difference": 6.614628765024461e-14,
+      "population_size": 128,
+      "speedup": 40.044508640680064
+    },
+    {
+      "agreeing_candidates": 250,
+      "fused_ms_per_candidate": 0.0607003905770398,
+      "fused_seconds": 0.015539299987722188,
+      "loop_ms_per_candidate": 3.1081308593456924,
+      "loop_seconds": 0.7956814999924973,
+      "max_relative_score_difference": 3.937338795326169e-13,
+      "population_size": 256,
+      "speedup": 51.2044622744381
+    }
+  ],
+  "samples": 128,
+  "schema_version": 1,
+  "study_id": "refinegate_fused_population_benchmark_v2"
+}

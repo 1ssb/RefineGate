@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "log_regret_reduction": {
+      "observed": 0.7496201568004354,
+      "passed": true,
+      "threshold": 0.3
+    },
+    "log_regret_reduction_ci": {
+      "observed_lower": 0.4411383544562177,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "nonnegative_families": {
+      "observed": 8,
+      "passed": true,
+      "threshold": 8
+    },
+    "online_high_fidelity_fits": {
+      "observed": 0,
+      "passed": true,
+      "threshold": 0
+    },
+    "population_coverage": {
+      "observed": 0.825,
+      "passed": true,
+      "threshold": 0.7
+    },
+    "recall_ci_vs_proxy": {
+      "observed_lower": 0.025260416666666664,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recall_gain_vs_proxy": {
+      "observed": 0.05052083333333333,
+      "passed": true,
+      "threshold": 0.03
+    },
+    "worst_family_regression": {
+      "observed": -0.052083333333333336,
+      "passed": true,
+      "threshold": -0.1
+    }
+  },
+  "decision": "CONTINUE_TO_PYSR_TRANSFER",
+  "family_recall_differences": [
+    {
+      "family": "affine",
+      "recall_difference": 0.0
+    },
+    {
+      "family": "cubic",
+      "recall_difference": 0.09635416666666667
+    },
+    {
+      "family": "eml",
+      "recall_difference": 0.10416666666666666
+    },
+    {
+      "family": "exponential",
+      "recall_difference": 0.13541666666666666
+    },
+    {
+      "family": "gaussian",
+      "recall_difference": 0.059895833333333336
+    },
+    {
+      "family": "logarithmic",
+      "recall_difference": 0.007812500000000003
+    },
+    {
+      "family": "quadratic",
+      "recall_difference": -0.052083333333333336
+    },
+    {
+      "family": "rational",
+      "recall_difference": -0.03125000000000001
+    },
+    {
+      "family": "saturation",
+      "recall_difference": 0.18229166666666666
+    },
+    {
+      "family": "sinusoid",
+      "recall_difference": 0.0026041666666666644
+    }
+  ],
+  "gate_passed": true,
+  "primary_comparison": {
+    "baseline": "proxy",
+    "log_regret_reduction": 0.7496201568004354,
+    "log_regret_reduction_95_ci": [
+      0.4411383544562177,
+      1.0693298768439528
+    ],
+    "recall_difference": 0.05052083333333333,
+    "recall_difference_95_ci": [
+      0.025260416666666664,
+      0.07604166666666667
+    ],
+    "task_count": 80,
+    "treatment": "structural_abstention"
+  },
+  "schema_version": 1,
+  "treatment_strategy": "structural_abstention"
+}

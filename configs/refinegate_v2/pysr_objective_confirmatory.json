@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "study_id": "refinegate_pysr_in_search_gauss_newton_v2_confirmatory",
+  "frozen": true,
+  "result_bearing": true,
+  "primary_claim": "One non-mutating Gauss-Newton lookahead used as PySR's in-search objective improves discovery under an equal host-evaluation budget.",
+  "development_note": "Protocol frozen after the 1,024-evaluation medium pilot on seeds 606 and 707. Confirmatory seeds were untouched at freeze time.",
+  "seeds": [808, 919, 1030, 1141, 1252, 1363, 1474, 1585, 1696, 1807],
+  "arms": ["native_default", "raw_noopt", "gn_noopt"],
+  "fit_samples": 128,
+  "selection_samples": 128,
+  "extrapolation_samples": 128,
+  "oracle_restarts": 8,
+  "oracle_max_nfev": 200,
+  "recovery_selection_mse": 1e-16,
+  "recovery_extrapolation_mse": 1e-16,
+  "bootstrap_resamples": 10000,
+  "study_seed": 20260726,
+  "pysr": {
+    "niterations": 1000000,
+    "populations": 1,
+    "population_size": 32,
+    "ncycles_per_iteration": 100,
+    "tournament_selection_n": 15,
+    "max_evals": 2048,
+    "timeout_in_seconds": 300,
+    "maxsize": 14,
+    "precision": 64,
+    "binary_operators": ["+", "-", "*", "/"],
+    "unary_operators": ["sin", "exp", "log"]
+  },
+  "tasks": [
+    {
+      "id": "quadratic_1d",
+      "family": "polynomial",
+      "target": "0.5*x0**2 - 1.2*x0 + 0.7",
+      "fit_range": [-2.0, 2.0],
+      "selection_range": [-2.0, 2.0],
+      "extrapolation_range": [-5.0, 5.0]
+    },
+    {
+      "id": "rational_inverse_quadratic",
+      "family": "rational",
+      "target": "1/(0.5 + x0**2)",
+      "fit_range": [-2.0, 2.0],
+      "selection_range": [-2.0, 2.0],
+      "extrapolation_range": [-5.0, 5.0]
+    },
+    {
+      "id": "exponential_1d",
+      "family": "exponential",
+      "target": "0.7*exp(0.4*x0)",
+      "fit_range": [-2.0, 2.0],
+      "selection_range": [-2.0, 2.0],
+      "extrapolation_range": [-5.0, 5.0]
+    },
+    {
+      "id": "sine_affine_1d",
+      "family": "sinusoid",
+      "target": "1.5*sin(x0) - 0.2",
+      "fit_range": [-3.141592653589793, 3.141592653589793],
+      "selection_range": [-3.141592653589793, 3.141592653589793],
+      "extrapolation_range": [-9.42477796076938, 9.42477796076938]
+    },
+    {
+      "id": "gaussian_1d",
+      "family": "gaussian",
+      "target": "exp(-0.8*x0**2)",
+      "fit_range": [-2.0, 2.0],
+      "selection_range": [-2.0, 2.0],
+      "extrapolation_range": [-5.0, 5.0]
+    },
+    {
+      "id": "log_shift_1d",
+      "family": "logarithmic",
+      "target": "1.2*log(x0 + 2.0) + 0.1",
+      "fit_range": [-1.5, 3.0],
+      "selection_range": [-1.5, 3.0],
+      "extrapolation_range": [-1.9, 8.0]
+    }
+  ],
+  "gate": {
+    "minimum_completion_fraction": 0.95,
+    "minimum_recovery_gain": 0.10,
+    "minimum_nonnegative_quality_families": 4,
+    "maximum_median_search_time_ratio": 3.0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "constant_free_tree_finite": true,
+    "cpu_julia_score_close": true,
+    "invalid_domain_returns_infinity": true,
+    "objective_does_not_mutate_tree": true
+  },
+  "cpu_proxy_score": 0.0011278560145239042,
+  "decision": "OBJECTIVE_QUALIFIED",
+  "julia_proxy_score": 0.0011278560145238784,
+  "objective_sha256": "aa9247a67c983a7f8e67dac3c5c8ec746f216a52cacd8e8854acc6e31e643da7",
+  "qualification_passed": true,
+  "schema_version": 1,
+  "study_id": "refinegate_gauss_newton_objective_qualification_v2",
+  "versions": {
+    "julia": "1.12.6",
+    "symbolicregression": "1.11.3",
+    "zygote": "0.7.12"
+  }
+}

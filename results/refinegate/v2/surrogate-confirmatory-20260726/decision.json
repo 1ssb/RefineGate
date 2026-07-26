@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "log_regret_reduction": {
+      "observed": 1.3062273092020724,
+      "passed": true,
+      "threshold": 0.5
+    },
+    "log_regret_reduction_ci": {
+      "observed_lower": 0.864775336789206,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "nonnegative_families": {
+      "observed": 8,
+      "passed": true,
+      "threshold": 8
+    },
+    "online_high_fidelity_fits": {
+      "observed": 0,
+      "passed": true,
+      "threshold": 0
+    },
+    "population_coverage": {
+      "observed": 0.86,
+      "passed": true,
+      "threshold": 0.7
+    },
+    "recall_ci_vs_proxy": {
+      "observed_lower": 0.037083333333333336,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recall_gain_vs_proxy": {
+      "observed": 0.08083333333333334,
+      "passed": true,
+      "threshold": 0.05
+    },
+    "worst_family_regression": {
+      "observed": -0.2208333333333333,
+      "passed": false,
+      "threshold": -0.1
+    }
+  },
+  "decision": "STOP_SURROGATE",
+  "family_recall_differences": [
+    {
+      "family": "affine",
+      "recall_difference": -0.2208333333333333
+    },
+    {
+      "family": "cubic",
+      "recall_difference": 0.15
+    },
+    {
+      "family": "eml",
+      "recall_difference": 0.17083333333333334
+    },
+    {
+      "family": "exponential",
+      "recall_difference": 0.1875
+    },
+    {
+      "family": "gaussian",
+      "recall_difference": 0.07916666666666668
+    },
+    {
+      "family": "logarithmic",
+      "recall_difference": 0.1833333333333333
+    },
+    {
+      "family": "quadratic",
+      "recall_difference": -0.08749999999999998
+    },
+    {
+      "family": "rational",
+      "recall_difference": 0.1
+    },
+    {
+      "family": "saturation",
+      "recall_difference": 0.15
+    },
+    {
+      "family": "sinusoid",
+      "recall_difference": 0.09583333333333333
+    }
+  ],
+  "gate_passed": false,
+  "primary_comparison": {
+    "baseline": "proxy",
+    "log_regret_reduction": 1.3062273092020724,
+    "log_regret_reduction_95_ci": [
+      0.864775336789206,
+      1.770067181513657
+    ],
+    "recall_difference": 0.08083333333333334,
+    "recall_difference_95_ci": [
+      0.037083333333333336,
+      0.12166666666666667
+    ],
+    "task_count": 50,
+    "treatment": "surrogate"
+  },
+  "schema_version": 1
+}

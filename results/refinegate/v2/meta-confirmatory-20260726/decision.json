@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "full_refinement_work_reduction": {
+      "observed": 5.6,
+      "passed": true,
+      "threshold": 4.0
+    },
+    "nonnegative_families": {
+      "observed": 5,
+      "passed": false,
+      "threshold": 7
+    },
+    "population_coverage": {
+      "observed": 0.9,
+      "passed": true,
+      "threshold": 0.7
+    },
+    "recall_ci_vs_proxy_random": {
+      "observed_lower": 0.047222222222222214,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recall_ci_vs_surrogate_random": {
+      "observed_lower": -0.02847222222222223,
+      "passed": false,
+      "threshold": 0.0
+    },
+    "recall_gain_vs_proxy_random": {
+      "observed": 0.125,
+      "passed": true,
+      "threshold": 0.05
+    },
+    "recall_gain_vs_surrogate_random": {
+      "observed": 0.029166666666666667,
+      "passed": false,
+      "threshold": 0.05
+    },
+    "regret_ci_vs_surrogate_random": {
+      "observed_lower": -0.1774261497001669,
+      "passed": false,
+      "threshold": 0.0
+    },
+    "worst_family_regression": {
+      "observed": -0.125,
+      "passed": false,
+      "threshold": -0.1
+    }
+  },
+  "decision": "STOP_AFTER_CPU",
+  "gate_passed": false,
+  "schema_version": 1
+}

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "blocking_failure_matches": true,
+    "checksums_match": true,
+    "deterministic_threads": true,
+    "duplicate_identity_proven": true,
+    "final_decision_is_stop_offline": true,
+    "gate_not_passed": true,
+    "later_stage_directories_absent": true,
+    "manifest_records_stop": true,
+    "membership_pigeonhole_is_strict": true,
+    "pinned_backend": true,
+    "pinned_pysr": true,
+    "qualification_decision_matches": true,
+    "qualification_not_passed": true,
+    "selection_evidence_hash_matches": true,
+    "selection_semantics_failed": true,
+    "zero_result_bearing_outputs": true
+  },
+  "checksum_failures": [],
+  "failures": [],
+  "schema_version": 1,
+  "study_id": "refinegate_offline_replay_v1",
+  "verified": true
+}

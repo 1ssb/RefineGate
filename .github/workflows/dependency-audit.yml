@@ -1,0 +1,36 @@
+name: dependency-audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install auditor
+        run: python -m pip install --upgrade pip-audit "pytest>=8,<10"
+      - name: Install active project
+        run: python -m pip install .
+      - name: Test active RefineGate core
+        run: python -m pytest tests -q
+      - name: Reject committed artifacts
+        working-directory: arraypull_cpu_validation_bundle
+        run: python scripts/check_repo_hygiene.py
+      - name: Audit maintained dependency declarations
+        run: |
+          pip-audit .
+          pip-audit -r arraypull_cpu_validation_bundle/requirements-cpu.txt
+          pip-audit -r arraypull_cpu_validation_bundle/gpu/requirements.txt --no-deps --disable-pip
+          pip-audit arraypull_cpu_validation_bundle/subject

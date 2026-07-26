@@ -1,0 +1,42 @@
+schema_version: 1
+study_id: refinegate_offline_replay_v1
+frozen: true
+
+allocation:
+  unit: selection_event
+  fractions: [0.05, 0.10, 0.20, 0.40]
+  rounding: floor
+  budget_is_a_hard_upper_bound: true
+  selection_fraction: 0.10
+  deterministic_base_seed: 20260726
+
+policies:
+  - random
+  - best_raw_loss
+  - nearest_cutoff
+  - gradient_norm
+  - curvsift_lookahead
+  - curvature_uncertainty
+  - refinegate
+
+reference_policy:
+  id: full_refinement
+  budget_fraction: 1.0
+  role: empirical_oracle_selection_upper_bound
+
+refinegate:
+  raw_boundary_relative_width: 0.15
+  probe_boundary_relative_width: 0.10
+  minimum_relative_lookahead_improvement: 0.05
+  numerical_uncertainty_threshold: 0.50
+  structural_promise_threshold: 0.80
+  thresholds_must_not_be_tuned_on_evaluation_trajectories: true
+
+offline_continuation_gate:
+  budget_fraction: 0.20
+  recall_at_fraction: 0.10
+  minimum_recall: 0.95
+  alternative_minimum_false_discard_reduction: 0.50
+  minimum_full_refinement_work_reduction: 3.0
+  logic: "(recall OR false_discard_reduction) AND work_reduction"
+  failure_action: stop_before_live_integration

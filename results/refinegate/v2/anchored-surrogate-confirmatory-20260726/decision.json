@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "log_regret_reduction": {
+      "observed": 0.8713415271966284,
+      "passed": true,
+      "threshold": 0.3
+    },
+    "log_regret_reduction_ci": {
+      "observed_lower": 0.614605928773867,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "nonnegative_families": {
+      "observed": 8,
+      "passed": true,
+      "threshold": 8
+    },
+    "online_high_fidelity_fits": {
+      "observed": 0,
+      "passed": true,
+      "threshold": 0
+    },
+    "population_coverage": {
+      "observed": 0.86,
+      "passed": true,
+      "threshold": 0.7
+    },
+    "recall_ci_vs_proxy": {
+      "observed_lower": 0.0275,
+      "passed": true,
+      "threshold": 0.0
+    },
+    "recall_gain_vs_proxy": {
+      "observed": 0.05708333333333333,
+      "passed": true,
+      "threshold": 0.04
+    },
+    "worst_family_regression": {
+      "observed": -0.11666666666666667,
+      "passed": false,
+      "threshold": -0.1
+    }
+  },
+  "decision": "STOP_SURROGATE",
+  "family_recall_differences": [
+    {
+      "family": "affine",
+      "recall_difference": -0.11666666666666667
+    },
+    {
+      "family": "cubic",
+      "recall_difference": 0.03750000000000002
+    },
+    {
+      "family": "eml",
+      "recall_difference": 0.054166666666666675
+    },
+    {
+      "family": "exponential",
+      "recall_difference": 0.06250000000000003
+    },
+    {
+      "family": "gaussian",
+      "recall_difference": 0.11666666666666667
+    },
+    {
+      "family": "logarithmic",
+      "recall_difference": 0.07916666666666665
+    },
+    {
+      "family": "quadratic",
+      "recall_difference": -0.016666666666666673
+    },
+    {
+      "family": "rational",
+      "recall_difference": 0.054166666666666675
+    },
+    {
+      "family": "saturation",
+      "recall_difference": 0.06666666666666668
+    },
+    {
+      "family": "sinusoid",
+      "recall_difference": 0.23333333333333334
+    }
+  ],
+  "gate_passed": false,
+  "primary_comparison": {
+    "baseline": "proxy",
+    "log_regret_reduction": 0.8713415271966284,
+    "log_regret_reduction_95_ci": [
+      0.614605928773867,
+      1.148128343404933
+    ],
+    "recall_difference": 0.05708333333333333,
+    "recall_difference_95_ci": [
+      0.0275,
+      0.08666666666666666
+    ],
+    "task_count": 50,
+    "treatment": "surrogate"
+  },
+  "schema_version": 1
+}

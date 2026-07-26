@@ -1,0 +1,9 @@
+{
+  "blocking_failure": "STOP_PROTOCOL_HOST_MISMATCH",
+  "candidate_count": 0,
+  "qualification_passed": false,
+  "raw_loss_reproductions": 0,
+  "reason": "mandatory host-selection semantics hard stop occurred first",
+  "schema_version": 1,
+  "status": "not_run"
+}
